@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "note": "M1 手工验收样例：在微信文件传输助手输入框逐条输入 text，按一次 Ctrl+Alt+E，期望自动替换为 corrected 或提示没有明显错误（is_correct=true 不替换）。expect 为人工核对要点。",
+  "cases": [
+    {
+      "id": 1,
+      "category": "时态",
+      "text": "He go to school yesterday.",
+      "corrected": "He went to school yesterday.",
+      "expect": "自动替换；edits 里 before=go，after=went；Ctrl+Z 可撤回"
+    },
+    {
+      "id": 2,
+      "category": "主谓一致",
+      "text": "She don't like apples.",
+      "corrected": "She doesn't like apples.",
+      "expect": "自动替换；浮层说明主谓一致"
+    },
+    {
+      "id": 3,
+      "category": "冠词",
+      "text": "I want a apple.",
+      "corrected": "I want an apple.",
+      "expect": "自动替换；type=冠词"
+    },
+    {
+      "id": 4,
+      "category": "介词",
+      "text": "I am interested on music.",
+      "corrected": "I am interested in music.",
+      "expect": "自动替换；type=介词"
+    },
+    {
+      "id": 5,
+      "category": "拼写",
+      "text": "I recieved your message.",
+      "corrected": "I received your message.",
+      "expect": "自动替换；type=拼写"
+    },
+    {
+      "id": 6,
+      "category": "标点/逗号拼接",
+      "text": "I like coffee, it makes me awake.",
+      "corrected": "I like coffee because it keeps me awake.",
+      "expect": "自动替换；类型为标点或表达；长度、Dice 校验通过"
+    },
+    {
+      "id": 7,
+      "category": "中式表达",
+      "text": "I very like it.",
+      "corrected": "I really like it.",
+      "expect": "自动替换；before=very like，after=really like 或 very → really"
+    },
+    {
+      "id": 8,
+      "category": "已经正确",
+      "text": "Could you send me the file when you have a moment?",
+      "corrected": "Could you send me the file when you have a moment?",
+      "expect": "is_correct=true，不替换输入框，浮层只提示没有发现明显错误"
+    },
+    {
+      "id": 9,
+      "category": "长句（200+ 字符）",
+      "text": "Yesterday I went to the park with my friends and we had a really great time there because the weather was nice and we also bought some ice cream and took a lot of photos together before we went home for dinner.",
+      "corrected": "（模型可能不改或微调）",
+      "expect": "自动替换或提示没有明显错误；不出现截断、不超时"
+    },
+    {
+      "id": 10,
+      "category": "emoji/中文人名",
+      "text": "I will meet 张伟 at 7pm 😊 and he said he can help us.",
+      "corrected": "I will meet 张伟 at 7 pm 😊 and he said he can help us.",
+      "expect": "emoji 与中文人名保留；自动替换成功"
+    },
+    {
+      "id": 11,
+      "category": "超长拒绝（>1500 字符）",
+      "text": "I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me. I really like it because it is very nice and helpful to me.",
+      "corrected": "",
+      "expect": "本地直接拒绝（>1500 字），toast 提示文字过长，不发请求、不替换"
+    }
+  ]
+}
