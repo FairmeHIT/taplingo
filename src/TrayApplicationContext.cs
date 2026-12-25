@@ -39,6 +39,10 @@ namespace WeChatCoach
         {
             _cfg = AppConfig.Load();
             if (!File.Exists(AppConfig.ConfigPath)) _cfg.Save(); // 首次运行落一份可读的默认配置
+            if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WECHAT_COACH_DATA_DIR")))
+            {
+                try { AutoStart.RepairPathIfEnabled(); } catch (Exception ex) { AppLog.Error("autostart repair failed", ex); }
+            }
             try { WordbookStore.BackfillFromHistoryIfNew(); } catch (Exception ex) { AppLog.Error("wordbook backfill failed", ex); }
 
             _invoker = new Control();

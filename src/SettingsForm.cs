@@ -23,6 +23,7 @@ namespace WeChatCoach
         private readonly TextBox _txtTimeout;
         private readonly CheckBox _chkOnlyWechat;
         private readonly CheckBox _chkSaveHistory;
+        private readonly CheckBox _chkAutoStart;
         private readonly TextBox _txtProcs;
         private readonly Label _lblStatus;
         private readonly Button _btnSave;
@@ -53,7 +54,7 @@ namespace WeChatCoach
             AutoScaleMode = AutoScaleMode.None;
             Font = _font;
             BackColor = Color.FromArgb(250, 250, 251);
-            ClientSize = new Size(S(580), S(460));
+            ClientSize = new Size(S(580), S(490));
 
             int labelX = S(14);
             int inputX = S(136);
@@ -98,32 +99,40 @@ namespace WeChatCoach
             _chkSaveHistory.Checked = cfg.save_history;
             Controls.Add(_chkSaveHistory);
 
-            AddLabel("允许进程", labelX, S(279));
-            _txtProcs = AddText(string.Join(", ", cfg.allowed_processes ?? new string[0]), inputX, S(275), inputW, S(26));
+            _chkAutoStart = new CheckBox();
+            _chkAutoStart.Text = "开机自启（登录 Windows 后在托盘静默运行，无需管理员权限）";
+            _chkAutoStart.AutoSize = true;
+            _chkAutoStart.Location = new Point(inputX, S(272));
+            _chkAutoStart.BackColor = Color.Transparent;
+            _chkAutoStart.Checked = AutoStart.IsEnabled();
+            Controls.Add(_chkAutoStart);
+
+            AddLabel("允许进程", labelX, S(307));
+            _txtProcs = AddText(string.Join(", ", cfg.allowed_processes ?? new string[0]), inputX, S(303), inputW, S(26));
 
             Label note = new Label();
             note.Text = "说明：API Key 用 Windows DPAPI 加密保存在本机（secret.dat），不写进配置与日志；发往模型的只有当前这一条英文。"
                 + "剪贴板只备份纯文本，如果原来是图片或文件会被清空。";
             note.Font = _hintFont;
             note.ForeColor = Color.FromArgb(110, 110, 110);
-            note.Location = new Point(labelX, S(312));
+            note.Location = new Point(labelX, S(342));
             note.Size = new Size(S(552), S(46));
             Controls.Add(note);
 
             _lblStatus = new Label();
             _lblStatus.Font = _hintFont;
-            _lblStatus.Location = new Point(labelX, S(366));
+            _lblStatus.Location = new Point(labelX, S(396));
             _lblStatus.Size = new Size(S(552), S(42));
             _lblStatus.ForeColor = Color.FromArgb(90, 90, 90);
             Controls.Add(_lblStatus);
 
-            _btnSave = MakeButton("保存", labelX, S(418), S(80));
+            _btnSave = MakeButton("保存", labelX, S(448), S(80));
             _btnSave.Click += OnSave;
-            _btnTest = MakeButton("测试连接", S(102), S(418), S(96));
+            _btnTest = MakeButton("测试连接", S(102), S(448), S(96));
             _btnTest.Click += OnTest;
-            _btnOpenDir = MakeButton("打开数据目录", S(206), S(418), S(116));
+            _btnOpenDir = MakeButton("打开数据目录", S(206), S(448), S(116));
             _btnOpenDir.Click += OnOpenDir;
-            _btnClose = MakeButton("关闭", S(470), S(418), S(94));
+            _btnClose = MakeButton("关闭", S(470), S(448), S(94));
             _btnClose.Click += delegate { Close(); };
 
             AcceptButton = _btnSave;
@@ -240,6 +249,12 @@ namespace WeChatCoach
                     MessageBox.Show(this, "保存 API Key 失败，请检查磁盘权限。", "设置", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
+            }
+
+            if (!AutoStart.SetEnabled(_chkAutoStart.Checked))
+            {
+                MessageBox.Show(this, "设置开机自启失败，请检查当前用户的启动项权限。", "设置", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
 
             _cfg.base_url = url.TrimEnd('/');

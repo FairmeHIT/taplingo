@@ -4,9 +4,9 @@
 
 **轻敲两下，语言就通。**
 
-**一个 100 KB 的 Windows 托盘英语助手：聊天时一键纠错讲解，任意软件里选中文字双击 Ctrl 全局互译，写错的单词自动进单词本。**
+**一个 102 KB 的 Windows 托盘英语助手：聊天时一键纠错讲解，任意软件里选中文字双击 Ctrl 全局互译，写错的单词自动进单词本。**
 
-[![Single EXE](https://img.shields.io/badge/single%20exe-100%20KB-2ea44f?style=flat-square)](#lightweight) [![Dependencies](https://img.shields.io/badge/dependencies-0%20third--party-2ea44f?style=flat-square)](#lightweight) [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4?style=flat-square&logo=windows&logoColor=white)](#requirements) [![Runtime](https://img.shields.io/badge/.NET%20Framework-4.8%20built--in-512BD4?style=flat-square)](#requirements) [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![Single EXE](https://img.shields.io/badge/single%20exe-102%20KB-2ea44f?style=flat-square)](#lightweight) [![Dependencies](https://img.shields.io/badge/dependencies-0%20third--party-2ea44f?style=flat-square)](#lightweight) [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4?style=flat-square&logo=windows&logoColor=white)](#requirements) [![Runtime](https://img.shields.io/badge/.NET%20Framework-4.8%20built--in-512BD4?style=flat-square)](#requirements) [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 [![Download](https://img.shields.io/badge/download-Windows%20exe-2563EB?style=flat-square&logo=windows&logoColor=white)](https://github.com/FairmeHIT/taplingo/releases/latest)
 
@@ -47,6 +47,7 @@
 | 随时看懂一段英文或中文 | 任意软件选中文字，连按两下 `Ctrl` |
 | 记住自己常拼错的词 | 托盘右键 →「单词本」 |
 | 看看自己常犯哪类错误 | 托盘右键 →「历史与统计」 |
+| 登录 Windows 后自动启动 | 托盘右键 →「设置」→ 勾选「开机自启」→ 点「保存」 |
 
 <a id="quick-start"></a>
 ## 30 秒上手
@@ -55,6 +56,7 @@
 2. **写完英文按一次 `Ctrl+Alt+E`**：输入框自动变成纠错结果，旁边弹出 Review 讲解浮层，显示修改点（红底原文 → 绿底改后）、错误类型和中文解释。浮层**不会自动消失，直到你点击弹窗外或关闭它**；首次弹出不抢焦点，点击弹窗内即可选中文字并按 `Ctrl+C` 复制，也可用右上角「复制」一键复制全部，或点「×」/ 按 `Esc` 关闭。原文本来就正确时不替换，只提示「没有发现明显错误」。
 3. **划词翻译：先选中，再连按两下 `Ctrl`**：在任意软件里拖选 / 双击选词 / 全选，再快速按一下松开、再按一下（约 0.5 秒内）。英文 → 中文，中文 → 英文；光标旁浮出译文，不会自动消失；点击弹窗内可选中文字并按 `Ctrl+C`，或用右上角「复制」一键复制全部，点弹窗外 /「×」/ 按 `Esc` 关闭。
 4. **单词本自动记**：每次纠错成功后，单词级错误自动写入单词本，浮层底部多一行「已记入单词本 · recieve → receive」。
+5. **开机自启（可选）**：托盘右键 →「设置」→ 勾选「开机自启」→ 点「保存」。下次登录 Windows 后 TapLingo 会自动在托盘静默运行；只写入当前用户的 `HKCU\...\Run` 启动项（无需管理员权限），移动 exe 后下次启动会自动修正路径。
 
 ### 双击 Ctrl 的边界
 
@@ -67,14 +69,14 @@
 <a id="lightweight"></a>
 ## ⚡ 超级轻量
 
-> **只有一个 exe：100 KB，0 第三方依赖，0 安装，0 后台轮询。**
+> **只有一个 exe：102 KB，0 第三方依赖，0 安装，0 后台轮询。**
 
 | 项目 | 实测 / 事实 |
 | --- | --- |
-| 程序体积 | **102,400 字节（100 KB）**，构建脚本设有 300 KB 硬预算 |
+| 程序体积 | **103,936 字节（101.5 KB）**，构建脚本设有 300 KB 硬预算 |
 | 分发形态 | 单个 exe，无 DLL、无安装器、无更新服务、无后台常驻服务 |
 | 第三方依赖 | **0**；只用 Windows 自带的 .NET Framework 4.8 与 Win32 / WinForms |
-| 代码规模 | 18 个 C# 文件、约 4,200 行；系统 `csc.exe` 直接编译，无 SDK / NuGet |
+| 代码规模 | 19 个 C# 文件、约 4,400 行；系统 `csc.exe` 直接编译，无 SDK / NuGet |
 | 运行方式 | 常驻系统托盘，无主窗口；全事件驱动，无轮询线程，空闲 CPU ≈ 0% |
 | 运行时 | 不打包 WebView / Electron / Node / Python；Windows 10 / 11 开箱即用 |
 | 编译时间 | 单个 `scripts\build.ps1`，几秒出包，产物可复现 |
@@ -120,7 +122,7 @@
 <summary><b>托盘与设置</b></summary>
 
 - 托盘菜单：设置、历史与统计、单词本、暂停热键与划词 / 恢复、退出。
-- 设置项：API Key（DPAPI 加密保存）、Base URL、模型、热键、超时、仅微信纠错触发、允许进程、是否保存历史；带「测试连接」和「打开数据目录」。
+- 设置项：API Key（DPAPI 加密保存）、Base URL、模型、热键、超时、仅微信纠错触发、开机自启（写入当前用户 `HKCU\...\Run`，无需管理员权限）、允许进程、是否保存历史；带「测试连接」和「打开数据目录」。
 - 启动参数：`--settings` 打开设置；`--history` / `--stats` 打开历史统计；`--wordbook` 打开单词本；`--debug` 记录异常堆栈。
 </details>
 
@@ -146,7 +148,7 @@ cd taplingo
 ```
 
 - 只需要 Windows 自带的 `csc.exe`（.NET Framework 4.x），不需要安装 .NET SDK / NuGet。
-- 构建产物为单个 `dist\WeChatCoach.exe`，约 100 KB；超过 300 KB 预算时构建脚本会直接失败。
+- 构建产物为单个 `dist\WeChatCoach.exe`，约 102 KB；超过 300 KB 预算时构建脚本会直接失败。
 - 可执行文件名、数据目录（`WeChatEnglishCoach`）与部分环境变量沿用早期内部名，以兼容已有用户数据；仓库与产品品牌统一为 **TapLingo**。
 - 可选环境变量：`WECHAT_COACH_DATA_DIR` 指定独立数据目录（便携 / 测试隔离）；`DEEPSEEK_API_KEY` 或 `WECHAT_COACH_API_KEY` 提供 Key。
 
@@ -155,7 +157,7 @@ cd taplingo
 
 ```text
 taplingo/
-  src/                 18 个 C# 5 源文件，平铺一层
+  src/                 19 个 C# 5 源文件，平铺一层
     Program.cs           入口、单实例、全局异常兜底
     TrayApplicationContext.cs  托盘菜单、主流程、划词流程、生命周期
     HotkeyManager.cs     RegisterHotKey 热键注册与消息分发
@@ -167,6 +169,7 @@ taplingo/
     WordbookStore.cs / WordbookForm.cs    自动单词本
     HistoryStore.cs / HistoryForm.cs      历史记录与统计
     SettingsForm.cs     设置窗口
+    AutoStart.cs        当前用户开机自启注册表项（HKCU Run）
     AppConfig.cs        配置与 DPAPI Key 存储
     NativeMethods.cs    Win32 P/Invoke
     Translator.cs       翻译方向判断与结果清理

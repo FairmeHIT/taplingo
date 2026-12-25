@@ -4,9 +4,9 @@
 
 **Tap twice. Understand everything.**
 
-**A 100 KB tray-sized English coach for Windows: one-hotkey correction with explanations while you chat, global double-Ctrl translation in any app, and an automatic wordbook for the words you misspell.**
+**A 102 KB tray-sized English coach for Windows: one-hotkey correction with explanations while you chat, global double-Ctrl translation in any app, and an automatic wordbook for the words you misspell.**
 
-[![Single EXE](https://img.shields.io/badge/single%20exe-100%20KB-2ea44f?style=flat-square)](#lightweight) [![Dependencies](https://img.shields.io/badge/dependencies-0%20third--party-2ea44f?style=flat-square)](#lightweight) [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4?style=flat-square&logo=windows&logoColor=white)](#requirements) [![Runtime](https://img.shields.io/badge/.NET%20Framework-4.8%20built--in-512BD4?style=flat-square)](#requirements) [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![Single EXE](https://img.shields.io/badge/single%20exe-102%20KB-2ea44f?style=flat-square)](#lightweight) [![Dependencies](https://img.shields.io/badge/dependencies-0%20third--party-2ea44f?style=flat-square)](#lightweight) [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4?style=flat-square&logo=windows&logoColor=white)](#requirements) [![Runtime](https://img.shields.io/badge/.NET%20Framework-4.8%20built--in-512BD4?style=flat-square)](#requirements) [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 [![Download](https://img.shields.io/badge/download-Windows%20exe-2563EB?style=flat-square&logo=windows&logoColor=white)](https://github.com/FairmeHIT/taplingo/releases/latest)
 
@@ -47,6 +47,7 @@ You just typed `I recieve teh package.` in WeChat and haven't hit send:
 | Understand English or Chinese on screen | Select text in any app and tap `Ctrl` twice |
 | Remember the words I keep misspelling | Right-click tray → **Wordbook** |
 | See which mistakes I make most | Right-click tray → **History & stats** |
+| Start TapLingo automatically at login | Right-click tray → **Settings** → tick 「开机自启」→ **Save** |
 
 <a id="quick-start"></a>
 ## Quick start in 30 seconds
@@ -55,6 +56,7 @@ You just typed `I recieve teh package.` in WeChat and haven't hit send:
 2. **Fix your English with one `Ctrl+Alt+E`**: type in a WeChat input box (don't send yet) and press `Ctrl+Alt+E`. The input is replaced in place; a review popup shows each change (red original → green replacement), its error type, and a Chinese explanation. It **stays until you click outside or close it**: it never steals focus on show, click inside to select text and press `Ctrl+C` (or `Ctrl+A` then `Ctrl+C`), use the top-right **复制** button to copy everything, or close with **×** / `Esc`. If the text is already correct, nothing is replaced — you'll see 「没有发现明显错误」.
 3. **Translate: select first, then tap `Ctrl` twice**: in any app, drag-select / double-click a word / select all, then quickly tap and release `Ctrl`, and tap it again (within ~0.5 s). English → Chinese, Chinese → English; the translation popup appears near the caret and stays until you click outside, press `Esc`, or close it. Click inside to select text and press `Ctrl+C`, or use the top-right **复制** button to copy everything.
 4. **Wordbook fills itself**: after each successful correction, word-level mistakes are written automatically and the overlay adds 「已记入单词本 · recieve → receive」.
+5. **Start with Windows (optional)**: tray right-click → **Settings** → tick 「开机自启」→ **Save**. Next login TapLingo runs quietly in the tray; it only writes the per-user `HKCU\...\Run` entry (no admin rights), and repairs the path automatically if you move the exe.
 
 ### Double-Ctrl boundaries
 
@@ -67,14 +69,14 @@ You just typed `I recieve teh package.` in WeChat and haven't hit send:
 <a id="lightweight"></a>
 ## ⚡ Super lightweight
 
-> **One exe: 100 KB. Zero third-party dependencies. Zero installation. Zero background polling.**
+> **One exe: 102 KB. Zero third-party dependencies. Zero installation. Zero background polling.**
 
 | Item | Fact |
 | --- | --- |
-| Binary size | **102,400 bytes (100 KB)**; the build script enforces a 300 KB hard budget |
+| Binary size | **103,936 bytes (101.5 KB)**; the build script enforces a 300 KB hard budget |
 | Distribution | A single exe — no DLLs, no installer, no updater, no background service |
 | Third-party dependencies | **0**; only the built-in .NET Framework 4.8 and Win32 / WinForms that ship with Windows |
-| Codebase | 18 C# files, ~4,200 lines; compiled directly by the system `csc.exe`, no SDK / NuGet |
+| Codebase | 19 C# files, ~4,400 lines; compiled directly by the system `csc.exe`, no SDK / NuGet |
 | Runtime model | Lives in the system tray, no main window; fully event-driven, no polling threads, ~0% idle CPU |
 | Runtimes | No bundled WebView / Electron / Node / Python; runs out of the box on Windows 10 / 11 |
 | Build time | One `scripts\build.ps1`; reproducible output in seconds |
@@ -120,7 +122,7 @@ You just typed `I recieve teh package.` in WeChat and haven't hit send:
 <summary><b>Tray and settings</b></summary>
 
 - Tray menu: Settings, History & stats, Wordbook, Pause / resume hotkeys & translation, Exit.
-- Settings: API key (encrypted with DPAPI), Base URL, model, hotkey, timeout, WeChat-only hotkey trigger, allowed processes, save history toggle; plus 「测试连接」 and 「打开数据目录」.
+- Settings: API key (encrypted with DPAPI), Base URL, model, hotkey, timeout, WeChat-only hotkey trigger, start with Windows toggle (per-user `HKCU\...\Run`, no admin), allowed processes, save history toggle; plus 「测试连接」 and 「打开数据目录」.
 - Startup flags: `--settings` opens settings; `--history` / `--stats` opens history & stats; `--wordbook` opens the wordbook; `--debug` logs stack traces.
 </details>
 
@@ -146,7 +148,7 @@ cd taplingo
 ```
 
 - Requires only the system `csc.exe` from .NET Framework 4.x — no .NET SDK or NuGet.
-- Output is a single `dist\WeChatCoach.exe`, about 100 KB; the build script fails if it exceeds the 300 KB budget.
+- Output is a single `dist\WeChatCoach.exe`, about 102 KB; the build script fails if it exceeds the 300 KB budget.
 - The executable filename, data directory (`WeChatEnglishCoach`), and some environment variables keep their earlier internal names for compatibility with existing user data; the repository and product brand are **TapLingo**.
 - Optional environment variables: `WECHAT_COACH_DATA_DIR` sets a separate data directory (portable / isolated tests); `DEEPSEEK_API_KEY` or `WECHAT_COACH_API_KEY` supplies the key.
 
@@ -155,7 +157,7 @@ cd taplingo
 
 ```text
 taplingo/
-  src/                 18 C# 5 source files, flat layout
+  src/                 19 C# 5 source files, flat layout
     Program.cs            entry point, single instance, global exception guard
     TrayApplicationContext.cs  tray menu, main flows, translation flow, lifecycle
     HotkeyManager.cs     RegisterHotKey registration and message dispatch
@@ -167,6 +169,7 @@ taplingo/
     WordbookStore.cs / WordbookForm.cs    automatic wordbook
     HistoryStore.cs / HistoryForm.cs      history and stats
     SettingsForm.cs      settings window
+    AutoStart.cs         per-user startup registry entry (HKCU Run)
     AppConfig.cs         config and DPAPI key storage
     NativeMethods.cs     Win32 P/Invoke
     Translator.cs        translation direction and result cleanup
