@@ -4,9 +4,9 @@
 
 **Tap twice. Understand everything.**
 
-**A 102 KB tray-sized English coach for Windows: one-hotkey correction with explanations while you chat, global double-Ctrl translation in any app, and an automatic wordbook for the words you misspell.**
+**A 100 KB tray-sized English coach for Windows: one-hotkey correction with explanations while you chat, global double-Ctrl translation in any app, and an automatic wordbook for the words you misspell.**
 
-[![Single EXE](https://img.shields.io/badge/single%20exe-101%20KB-2ea44f?style=flat-square)](#lightweight) [![Dependencies](https://img.shields.io/badge/dependencies-0%20third--party-2ea44f?style=flat-square)](#lightweight) [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4?style=flat-square&logo=windows&logoColor=white)](#requirements) [![Runtime](https://img.shields.io/badge/.NET%20Framework-4.8%20built--in-512BD4?style=flat-square)](#requirements) [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![Single EXE](https://img.shields.io/badge/single%20exe-100%20KB-2ea44f?style=flat-square)](#lightweight) [![Dependencies](https://img.shields.io/badge/dependencies-0%20third--party-2ea44f?style=flat-square)](#lightweight) [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4?style=flat-square&logo=windows&logoColor=white)](#requirements) [![Runtime](https://img.shields.io/badge/.NET%20Framework-4.8%20built--in-512BD4?style=flat-square)](#requirements) [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 [![Download](https://img.shields.io/badge/download-Windows%20exe-2563EB?style=flat-square&logo=windows&logoColor=white)](https://github.com/FairmeHIT/taplingo/releases/latest)
 
@@ -36,7 +36,7 @@ You just typed `I recieve teh package.` in WeChat and haven't hit send:
 | What you do | What TapLingo does | Why it feels effortless |
 | --- | --- | --- |
 | Press `Ctrl+Alt+E` once | The input turns into `I receive the package.` in place; an overlay near the caret highlights `recieve → receive` and `teh → the` in red / green with Chinese explanations | Zero confirmation, zero buttons — just hit send; `Ctrl+Z` undoes it |
-| Select `你好 世界` in any app and tap `Ctrl` twice | A popup near the caret shows `划词翻译 · 中 → 英` + source + `Hello world` | Works globally; original text untouched, focus not stolen, clipboard restored, auto-fades after 8 seconds |
+| Select `你好 世界` in any app and tap `Ctrl` twice | A popup near the caret shows `划词翻译 · 中 → 英` + source + `Hello world` | Works globally; original text untouched, focus not stolen, clipboard restored; stays until outside click / **×** / `Esc` — select text + `Ctrl+C`, or **复制** for all |
 | Right-click tray → Wordbook | Misspelled words are collected, ranked by frequency, filterable, with a self-test mode and CSV export | `recieve → receive` and `teh → the` are tracked automatically; import the CSV into Anki / Excel |
 
 ## Pick your entry point
@@ -53,7 +53,7 @@ You just typed `I recieve teh package.` in WeChat and haven't hit send:
 
 1. **Download & run**: grab the latest single `WeChatCoach.exe` from [GitHub Releases](https://github.com/FairmeHIT/taplingo/releases/latest) and double-click it (or build it yourself with `.\scripts\build.ps1`, see [Build](#build)). On first launch a settings window opens: paste your own DeepSeek API key, click **Save**, and keep everything else at defaults. No API key is bundled with the download.
 2. **Fix your English with one `Ctrl+Alt+E`**: type in a WeChat input box (don't send yet) and press `Ctrl+Alt+E`. The input is replaced in place; a review popup shows each change (red original → green replacement), its error type, and a Chinese explanation. It **stays until you click outside or close it**: it never steals focus on show, click inside to select text and press `Ctrl+C` (or `Ctrl+A` then `Ctrl+C`), use the top-right **复制** button to copy everything, or close with **×** / `Esc`. If the text is already correct, nothing is replaced — you'll see 「没有发现明显错误」.
-3. **Translate: select first, then tap `Ctrl` twice**: in any app, drag-select / double-click a word / select all, then quickly tap and release `Ctrl`, and tap it again (within ~0.5 s). English → Chinese, Chinese → English; the translation popup appears near the caret, fades out after 8 seconds, and closes on click.
+3. **Translate: select first, then tap `Ctrl` twice**: in any app, drag-select / double-click a word / select all, then quickly tap and release `Ctrl`, and tap it again (within ~0.5 s). English → Chinese, Chinese → English; the translation popup appears near the caret and stays until you click outside, press `Esc`, or close it. Click inside to select text and press `Ctrl+C`, or use the top-right **复制** button to copy everything.
 4. **Wordbook fills itself**: after each successful correction, word-level mistakes are written automatically and the overlay adds 「已记入单词本 · recieve → receive」.
 
 ### Double-Ctrl boundaries
@@ -67,11 +67,11 @@ You just typed `I recieve teh package.` in WeChat and haven't hit send:
 <a id="lightweight"></a>
 ## ⚡ Super lightweight
 
-> **One exe: 102 KB. Zero third-party dependencies. Zero installation. Zero background polling.**
+> **One exe: 100 KB. Zero third-party dependencies. Zero installation. Zero background polling.**
 
 | Item | Fact |
 | --- | --- |
-| Binary size | **104,448 bytes (102 KB)**; the build script enforces a 300 KB hard budget |
+| Binary size | **102,400 bytes (100 KB)**; the build script enforces a 300 KB hard budget |
 | Distribution | A single exe — no DLLs, no installer, no updater, no background service |
 | Third-party dependencies | **0**; only the built-in .NET Framework 4.8 and Win32 / WinForms that ship with Windows |
 | Codebase | 18 C# files, ~4,200 lines; compiled directly by the system `csc.exe`, no SDK / NuGet |
@@ -113,7 +113,7 @@ You just typed `I recieve teh package.` in WeChat and haven't hit send:
 - A low-level keyboard hook only observes the rhythm of Ctrl key presses; it never blocks keys, never records key contents, and accepts left / right Ctrl mixed.
 - On trigger it sends exactly one `Ctrl+C` to read the selection and immediately restores the clipboard; it never edits the original text, writes history, or touches the wordbook.
 - Direction is detected automatically: any Chinese → English; otherwise any English letter → Chinese.
-- A new selection cancels the previous in-flight request; the ~380 px translation popup follows the caret, never steals focus, fades out after 8 seconds (hover pauses), and closes on click.
+- A new selection cancels the previous in-flight request; the ~380 px translation popup follows the caret, never steals focus, and stays until you click outside, press **×**, or press `Esc`; click inside to select text / `Ctrl+C`, or use **复制** to copy everything.
 </details>
 
 <details>
@@ -146,7 +146,7 @@ cd taplingo
 ```
 
 - Requires only the system `csc.exe` from .NET Framework 4.x — no .NET SDK or NuGet.
-- Output is a single `dist\WeChatCoach.exe`, about 102 KB; the build script fails if it exceeds the 300 KB budget.
+- Output is a single `dist\WeChatCoach.exe`, about 100 KB; the build script fails if it exceeds the 300 KB budget.
 - The executable filename, data directory (`WeChatEnglishCoach`), and some environment variables keep their earlier internal names for compatibility with existing user data; the repository and product brand are **TapLingo**.
 - Optional environment variables: `WECHAT_COACH_DATA_DIR` sets a separate data directory (portable / isolated tests); `DEEPSEEK_API_KEY` or `WECHAT_COACH_API_KEY` supplies the key.
 

@@ -50,7 +50,6 @@ namespace WeChatCoach
         {
             _text = text ?? "";
             FormBorderStyle = FormBorderStyle.None;
-            TopMost = true;
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.Manual;
             BackColor = Color.FromArgb(38, 40, 44);
@@ -105,6 +104,8 @@ namespace WeChatCoach
             if (y < wa.Top) y = wa.Top;
             f.Location = new Point(x, y);
             f.Show();
+            NativeMethods.SetWindowPos(f.Handle, NativeMethods.HWND_TOPMOST, 0, 0, 0, 0,
+                NativeMethods.SWP_NOMOVE | NativeMethods.SWP_NOSIZE | NativeMethods.SWP_NOACTIVATE);
             if (f._timer != null) f._timer.Start();
             return f;
         }
@@ -133,76 +134,77 @@ namespace WeChatCoach
     }
 
     /// <summary>
-    /// 纠错讲解浮层：约 420px 宽、跟随光标、首次显示不抢焦点；不会自动消失。
-    /// 点击弹窗内可选中文字并 Ctrl+C / Ctrl+A，右上角可一键复制全部或关闭；点击弹窗外或按 Esc 关闭。
-    /// 内容：标题 + summary_zh + 修改点（before 红底 / after 绿底 / [type] 蓝字 / explain 灰字）+ 更自然的说法。
+    /// 可复制顶层浮层基类：约 380–420px 宽、跟随光标、首次显示不抢焦点；不会自动消失。
+    /// 点击弹窗内可选中文字并 Ctrl+C / Ctrl+A，右上角「复制」一键复制全部、「×」关闭；点击弹窗外或按 Esc 关闭。
     /// </summary>
-    public class CoachOverlay : Form
+    public abstract class CopyableOverlayForm : Form
     {
-        private readonly float _scale;
+        protected const int PadLogical = 14;
+        protected const int TopLogical = 10;
+        protected const int HeaderLogical = 24;
+        protected const int GapLogical = 4;
+
+        protected readonly float UiScale;
+        protected readonly RichTextBox Rtb;
+
+        private readonly int _widthLogical;
         private readonly Point _anchor;
-        private readonly RichTextBox _rtb;
         private readonly Button _copyBtn;
         private readonly Button _closeBtn;
         private readonly Timer _copyFeedbackTimer;
         private readonly ToolTip _tip;
-        private readonly Font _titleFont;
-        private readonly Font _boldFont;
-        private readonly Font _normalFont;
-        private readonly Font _smallFont;
+        private readonly Font _brandFont;
         private readonly Font _buttonFont;
+        private readonly Font _closeFont;
         private NativeMethods.LowLevelMouseProc _mouseProc;
         private IntPtr _mouseHook = IntPtr.Zero;
 
-        public CoachOverlay(Suggestion sug, bool replaced, Point anchor, List<string> learnedWords)
+        protected CopyableOverlayForm(int widthLogical, Point anchor)
         {
             float scale;
             using (Graphics g = Graphics.FromHwnd(IntPtr.Zero)) { scale = g.DpiX / 96f; }
             if (scale <= 0) scale = 1f;
-            _scale = scale;
+            UiScale = scale;
+            _widthLogical = widthLogical;
             _anchor = anchor;
             this.AutoScaleMode = AutoScaleMode.None;
 
             FormBorderStyle = FormBorderStyle.None;
-            TopMost = true;
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.Manual;
             BackColor = Color.FromArgb(252, 252, 253);
             DoubleBuffered = true;
             KeyPreview = true;
 
-            _titleFont = new Font("Microsoft YaHei UI", 10.5f, FontStyle.Bold);
-            _boldFont = new Font("Microsoft YaHei UI", 9.5f, FontStyle.Bold);
-            _normalFont = new Font("Microsoft YaHei UI", 9.5f);
-            _smallFont = new Font("Microsoft YaHei UI", 8.5f);
+            _brandFont = new Font("Microsoft YaHei UI", 8.5f);
             _buttonFont = new Font("Microsoft YaHei UI", 8.5f);
+            _closeFont = new Font("Microsoft YaHei UI", 10.5f, FontStyle.Bold);
 
-            int pad = S(14);
-            int formW = S(420);
-            int top = S(10);
-            int headerH = S(24);
-            int rtbTop = top + headerH + S(4);
-            int btnGap = S(4);
+            int pad = S(PadLogical);
+            int formW = S(widthLogical);
+            int top = S(TopLogical);
+            int headerH = S(HeaderLogical);
+            int rtbTop = top + headerH + S(GapLogical);
+            int btnGap = S(GapLogical);
 
-            _rtb = new RichTextBox();
-            _rtb.ReadOnly = true;
-            _rtb.BorderStyle = BorderStyle.None;
-            _rtb.TabStop = false;
-            _rtb.BackColor = BackColor;
-            _rtb.DetectUrls = false;
-            _rtb.ShortcutsEnabled = true;
-            _rtb.HideSelection = false;
-            _rtb.WordWrap = true;
-            _rtb.ScrollBars = RichTextBoxScrollBars.None;
-            _rtb.Font = _normalFont;
-            _rtb.Location = new Point(pad, rtbTop);
-            _rtb.Width = formW - 2 * pad;
-            _rtb.Height = S(100);
-            this.Controls.Add(_rtb);
+            Rtb = new RichTextBox();
+            Rtb.ReadOnly = true;
+            Rtb.BorderStyle = BorderStyle.None;
+            Rtb.TabStop = false;
+            Rtb.BackColor = BackColor;
+            Rtb.DetectUrls = false;
+            Rtb.ShortcutsEnabled = true;
+            Rtb.HideSelection = false;
+            Rtb.WordWrap = true;
+            Rtb.ScrollBars = RichTextBoxScrollBars.None;
+            Rtb.Location = new Point(pad, rtbTop);
+            Rtb.Width = formW - 2 * pad;
+            Rtb.Height = S(100);
+            this.Controls.Add(Rtb);
 
             Label brand = new Label();
             brand.Text = "TapLingo";
-            brand.Font = _smallFont;
+            brand.Font = _brandFont;
             brand.ForeColor = Color.FromArgb(125, 132, 142);
             brand.AutoSize = true;
             brand.BackColor = BackColor;
@@ -211,7 +213,7 @@ namespace WeChatCoach
 
             _closeBtn = new Button();
             _closeBtn.Text = "×";
-            _closeBtn.Font = _titleFont;
+            _closeBtn.Font = _closeFont;
             StyleFlatButton(_closeBtn);
             _closeBtn.Size = new Size(headerH, headerH);
             _closeBtn.Location = new Point(formW - pad - _closeBtn.Width, top);
@@ -239,42 +241,13 @@ namespace WeChatCoach
                 _copyBtn.Text = "复制";
             };
 
-            // 先让句柄就位，再填内容并测量高度（Show 之前也能算）
+            // 先让句柄就位，子类再填内容并调用 FinishLayout。
+            // 注意不要用 Form.TopMost 属性：它在句柄创建/显示时会激活窗口并抢走前台焦点，
+            // 这里改用 SetWindowPos(SWP_NOACTIVATE) 把隐藏窗设为置顶。
             IntPtr h1 = this.Handle;
-            IntPtr h2 = _rtb.Handle;
-
-            BuildContent(sug, replaced, learnedWords);
-
-            int endIdx = _rtb.TextLength - 1;
-            if (endIdx > 0 && _rtb.Text[endIdx] == '\n') endIdx--;
-            int endY;
-            try { endY = endIdx >= 0 ? _rtb.GetPositionFromCharIndex(endIdx).Y : 0; }
-            catch { endY = S(60); }
-            int full = endY + S(26);
-            int maxBody = S(480) - rtbTop - pad;
-            if (maxBody < S(60)) maxBody = S(60);
-            if (full > maxBody)
-            {
-                _rtb.ScrollBars = RichTextBoxScrollBars.Vertical;
-                _rtb.Height = maxBody;
-            }
-            else
-            {
-                _rtb.Height = Math.Max(S(30), full);
-            }
-            int formH = rtbTop + _rtb.Height + pad;
-
-            // 保持初始显示在顶部（不因末尾追加文本/插入符位置而滚到底部）
-            try { _rtb.Select(0, 0); _rtb.ScrollToCaret(); } catch { }
-
-            Rectangle wa = Screen.FromPoint(anchor).WorkingArea;
-            int x = anchor.X + S(18);
-            int y = anchor.Y + S(26);
-            if (x + formW > wa.Right) x = wa.Right - formW;
-            if (x < wa.Left) x = wa.Left;
-            if (y + formH > wa.Bottom) y = anchor.Y - formH - S(16);
-            if (y < wa.Top) y = wa.Top;
-            this.Bounds = new Rectangle(x, y, formW, formH);
+            IntPtr h2 = Rtb.Handle;
+            NativeMethods.SetWindowPos(h1, NativeMethods.HWND_TOPMOST, 0, 0, 0, 0,
+                NativeMethods.SWP_NOMOVE | NativeMethods.SWP_NOSIZE | NativeMethods.SWP_NOACTIVATE);
         }
 
         protected override bool ShowWithoutActivation { get { return true; } }
@@ -287,6 +260,32 @@ namespace WeChatCoach
                 cp.ExStyle |= 0x00000080; // WS_EX_TOOLWINDOW（不加 WS_EX_NOACTIVATE，点击后可以选中并复制）
                 return cp;
             }
+        }
+
+        protected int S(int px)
+        {
+            return (int)Math.Round(px * UiScale);
+        }
+
+        protected void Append(string text, Font font, Color color)
+        {
+            Append(text, font, color, BackColor);
+        }
+
+        protected void Append(string text, Font font, Color color, Color back)
+        {
+            Rtb.SelectionStart = Rtb.TextLength;
+            Rtb.SelectionLength = 0;
+            Rtb.SelectionFont = font;
+            Rtb.SelectionColor = color;
+            Rtb.SelectionBackColor = back;
+            Rtb.AppendText(text);
+        }
+
+        protected void FinishLayout()
+        {
+            ApplyMeasuredBounds();
+            try { Rtb.Select(0, 0); Rtb.ScrollToCaret(); } catch { }
         }
 
         private static void StyleFlatButton(Button b)
@@ -302,78 +301,48 @@ namespace WeChatCoach
             b.UseVisualStyleBackColor = false;
         }
 
-        private int S(int px)
+        /// <summary>按内容实际高度调整 RichTextBox 和窗体，并把窗体放到光标附近且不超出工作区。</summary>
+        private void ApplyMeasuredBounds()
         {
-            return (int)Math.Round(px * _scale);
-        }
-
-        private void BuildContent(Suggestion sug, bool replaced, List<string> learnedWords)
-        {
-            _rtb.Clear();
-            if (replaced)
-                Append("英文修正已替换 · Ctrl+Z 可撤回\n", _titleFont, Color.FromArgb(0, 122, 62));
+            int endIdx = Rtb.TextLength - 1;
+            if (endIdx > 0 && Rtb.Text[endIdx] == '\n') endIdx--;
+            int endY;
+            try { endY = endIdx >= 0 ? Rtb.GetPositionFromCharIndex(endIdx).Y : 0; }
+            catch { endY = S(60); }
+            int pad = S(PadLogical);
+            int top = S(TopLogical);
+            int headerH = S(HeaderLogical);
+            int rtbTop = top + headerH + S(GapLogical);
+            int full = endY + S(26);
+            int maxBody = S(480) - rtbTop - pad;
+            if (maxBody < S(60)) maxBody = S(60);
+            if (full > maxBody)
+            {
+                Rtb.ScrollBars = RichTextBoxScrollBars.Vertical;
+                Rtb.Height = maxBody;
+            }
             else
-                Append("没有发现明显错误\n", _titleFont, Color.FromArgb(24, 92, 180));
-            Append("\n", _normalFont, Color.FromArgb(40, 40, 40));
-
-            string summary = sug.summary_zh ?? "";
-            if (summary.Length > 0) Append(summary + "\n", _normalFont, Color.FromArgb(40, 40, 40));
-
-            if (replaced && sug.edits != null && sug.edits.Count > 0)
             {
-                Append("\n修改点\n", _boldFont, Color.FromArgb(30, 30, 30));
-                for (int i = 0; i < sug.edits.Count; i++)
-                {
-                    EditItem ed = sug.edits[i];
-                    Append((i + 1).ToString() + ". ", _normalFont, Color.FromArgb(120, 120, 120));
-                    if (!string.IsNullOrEmpty(ed.before))
-                        Append(" " + ed.before + " ", _normalFont, Color.FromArgb(160, 24, 24), Color.FromArgb(255, 226, 226));
-                    Append(" → ", _normalFont, Color.FromArgb(120, 120, 120));
-                    if (!string.IsNullOrEmpty(ed.after))
-                        Append(" " + ed.after + " ", _normalFont, Color.FromArgb(18, 112, 46), Color.FromArgb(219, 244, 223));
-                    if (!string.IsNullOrEmpty(ed.type))
-                        Append(" [" + ed.type + "]", _smallFont, Color.FromArgb(30, 90, 200));
-                    Append("\n", _normalFont, Color.FromArgb(40, 40, 40));
-                    if (!string.IsNullOrEmpty(ed.explain_zh))
-                        Append("    " + ed.explain_zh + "\n", _smallFont, Color.FromArgb(105, 105, 105));
-                }
+                Rtb.ScrollBars = RichTextBoxScrollBars.None;
+                Rtb.Height = Math.Max(S(30), full);
             }
-
-            if (sug.alternatives != null && sug.alternatives.Count > 0)
-            {
-                Append("\n更自然的说法\n", _boldFont, Color.FromArgb(30, 30, 30));
-                foreach (string alt in sug.alternatives)
-                    Append("· " + alt + "\n", _normalFont, Color.FromArgb(55, 55, 55));
-            }
-
-            if (replaced && learnedWords != null && learnedWords.Count > 0)
-            {
-                Append("\n已记入单词本\n", _boldFont, Color.FromArgb(30, 30, 30));
-                foreach (string w in learnedWords)
-                    Append("· " + w + "\n", _normalFont, Color.FromArgb(0, 122, 62));
-            }
-        }
-
-        private void Append(string text, Font font, Color color)
-        {
-            Append(text, font, color, BackColor);
-        }
-
-        private void Append(string text, Font font, Color color, Color back)
-        {
-            _rtb.SelectionStart = _rtb.TextLength;
-            _rtb.SelectionLength = 0;
-            _rtb.SelectionFont = font;
-            _rtb.SelectionColor = color;
-            _rtb.SelectionBackColor = back;
-            _rtb.AppendText(text);
+            int formH = rtbTop + Rtb.Height + pad;
+            int formW = S(_widthLogical);
+            Rectangle wa = Screen.FromPoint(_anchor).WorkingArea;
+            int x = _anchor.X + S(18);
+            int y = _anchor.Y + S(26);
+            if (x + formW > wa.Right) x = wa.Right - formW;
+            if (x < wa.Left) x = wa.Left;
+            if (y + formH > wa.Bottom) y = _anchor.Y - formH - S(16);
+            if (y < wa.Top) y = wa.Top;
+            this.Bounds = new Rectangle(x, y, formW, formH);
         }
 
         private void CopyAll()
         {
             try
             {
-                string text = _rtb.Text.TrimEnd('\r', '\n');
+                string text = Rtb.Text.TrimEnd('\r', '\n');
                 if (text.Length > 0) Clipboard.SetText(text);
                 _copyBtn.Text = "已复制";
             }
@@ -389,46 +358,13 @@ namespace WeChatCoach
         protected override void OnShown(EventArgs e)
         {
             base.OnShown(e);
-            RefitAfterShown();
+            // Show() 会按 Form.TopMost=false 重排 Z 序，显示后再用 SWP_NOACTIVATE 置顶才稳定
+            NativeMethods.SetWindowPos(this.Handle, NativeMethods.HWND_TOPMOST, 0, 0, 0, 0,
+                NativeMethods.SWP_NOMOVE | NativeMethods.SWP_NOSIZE | NativeMethods.SWP_NOACTIVATE);
+            // Show 之后 RichTextBox 才完成换行布局，此时按实际内容重新调整高度并保持不超出屏幕
+            ApplyMeasuredBounds();
+            try { Rtb.Select(0, 0); Rtb.ScrollToCaret(); } catch { }
             InstallMouseHook();
-        }
-
-        /// <summary>Show 之后 RichTextBox 才完成换行布局，此时重新按实际内容高度调整窗体大小并保持不超出屏幕。</summary>
-        private void RefitAfterShown()
-        {
-            int endIdx = _rtb.TextLength - 1;
-            if (endIdx > 0 && _rtb.Text[endIdx] == '\n') endIdx--;
-            int endY;
-            try { endY = endIdx >= 0 ? _rtb.GetPositionFromCharIndex(endIdx).Y : 0; }
-            catch { return; }
-            int pad = S(14);
-            int top = S(10);
-            int headerH = S(24);
-            int rtbTop = top + headerH + S(4);
-            int full = endY + S(26);
-            int maxBody = S(480) - rtbTop - pad;
-            if (maxBody < S(60)) maxBody = S(60);
-            if (full > maxBody)
-            {
-                _rtb.ScrollBars = RichTextBoxScrollBars.Vertical;
-                _rtb.Height = maxBody;
-            }
-            else
-            {
-                _rtb.ScrollBars = RichTextBoxScrollBars.None;
-                _rtb.Height = Math.Max(S(30), full);
-            }
-            int formH = rtbTop + _rtb.Height + pad;
-            int formW = S(420);
-            Rectangle wa = Screen.FromPoint(_anchor).WorkingArea;
-            int x = _anchor.X + S(18);
-            int y = _anchor.Y + S(26);
-            if (x + formW > wa.Right) x = wa.Right - formW;
-            if (x < wa.Left) x = wa.Left;
-            if (y + formH > wa.Bottom) y = _anchor.Y - formH - S(16);
-            if (y < wa.Top) y = wa.Top;
-            this.Bounds = new Rectangle(x, y, formW, formH);
-            try { _rtb.Select(0, 0); _rtb.ScrollToCaret(); } catch { }
         }
 
         protected override void OnKeyDown(KeyEventArgs e)
@@ -520,11 +456,94 @@ namespace WeChatCoach
             {
                 if (_copyFeedbackTimer != null) _copyFeedbackTimer.Dispose();
                 if (_tip != null) _tip.Dispose();
+                if (_brandFont != null) _brandFont.Dispose();
+                if (_buttonFont != null) _buttonFont.Dispose();
+                if (_closeFont != null) _closeFont.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+    }
+
+    /// <summary>
+    /// 纠错讲解浮层：约 420px 宽、跟随光标、首次显示不抢焦点；不会自动消失。
+    /// 点击弹窗内可选中文字并 Ctrl+C / Ctrl+A，右上角可一键复制全部或关闭；点击弹窗外或按 Esc 关闭。
+    /// 内容：标题 + summary_zh + 修改点（before 红底 / after 绿底 / [type] 蓝字 / explain 灰字）+ 更自然的说法。
+    /// </summary>
+    public class CoachOverlay : CopyableOverlayForm
+    {
+        private readonly Font _titleFont;
+        private readonly Font _boldFont;
+        private readonly Font _normalFont;
+        private readonly Font _smallFont;
+
+        public CoachOverlay(Suggestion sug, bool replaced, Point anchor, List<string> learnedWords)
+            : base(420, anchor)
+        {
+            _titleFont = new Font("Microsoft YaHei UI", 10.5f, FontStyle.Bold);
+            _boldFont = new Font("Microsoft YaHei UI", 9.5f, FontStyle.Bold);
+            _normalFont = new Font("Microsoft YaHei UI", 9.5f);
+            _smallFont = new Font("Microsoft YaHei UI", 8.5f);
+            Rtb.Font = _normalFont;
+
+            BuildContent(sug, replaced, learnedWords);
+            FinishLayout();
+        }
+
+        private void BuildContent(Suggestion sug, bool replaced, List<string> learnedWords)
+        {
+            Rtb.Clear();
+            if (replaced)
+                Append("英文修正已替换 · Ctrl+Z 可撤回\n", _titleFont, Color.FromArgb(0, 122, 62));
+            else
+                Append("没有发现明显错误\n", _titleFont, Color.FromArgb(24, 92, 180));
+            Append("\n", _normalFont, Color.FromArgb(40, 40, 40));
+
+            string summary = sug.summary_zh ?? "";
+            if (summary.Length > 0) Append(summary + "\n", _normalFont, Color.FromArgb(40, 40, 40));
+
+            if (replaced && sug.edits != null && sug.edits.Count > 0)
+            {
+                Append("\n修改点\n", _boldFont, Color.FromArgb(30, 30, 30));
+                for (int i = 0; i < sug.edits.Count; i++)
+                {
+                    EditItem ed = sug.edits[i];
+                    Append((i + 1).ToString() + ". ", _normalFont, Color.FromArgb(120, 120, 120));
+                    if (!string.IsNullOrEmpty(ed.before))
+                        Append(" " + ed.before + " ", _normalFont, Color.FromArgb(160, 24, 24), Color.FromArgb(255, 226, 226));
+                    Append(" → ", _normalFont, Color.FromArgb(120, 120, 120));
+                    if (!string.IsNullOrEmpty(ed.after))
+                        Append(" " + ed.after + " ", _normalFont, Color.FromArgb(18, 112, 46), Color.FromArgb(219, 244, 223));
+                    if (!string.IsNullOrEmpty(ed.type))
+                        Append(" [" + ed.type + "]", _smallFont, Color.FromArgb(30, 90, 200));
+                    Append("\n", _normalFont, Color.FromArgb(40, 40, 40));
+                    if (!string.IsNullOrEmpty(ed.explain_zh))
+                        Append("    " + ed.explain_zh + "\n", _smallFont, Color.FromArgb(105, 105, 105));
+                }
+            }
+
+            if (sug.alternatives != null && sug.alternatives.Count > 0)
+            {
+                Append("\n更自然的说法\n", _boldFont, Color.FromArgb(30, 30, 30));
+                foreach (string alt in sug.alternatives)
+                    Append("· " + alt + "\n", _normalFont, Color.FromArgb(55, 55, 55));
+            }
+
+            if (replaced && learnedWords != null && learnedWords.Count > 0)
+            {
+                Append("\n已记入单词本\n", _boldFont, Color.FromArgb(30, 30, 30));
+                foreach (string w in learnedWords)
+                    Append("· " + w + "\n", _normalFont, Color.FromArgb(0, 122, 62));
+            }
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
                 if (_titleFont != null) _titleFont.Dispose();
                 if (_boldFont != null) _boldFont.Dispose();
                 if (_normalFont != null) _normalFont.Dispose();
                 if (_smallFont != null) _smallFont.Dispose();
-                if (_buttonFont != null) _buttonFont.Dispose();
             }
             base.Dispose(disposing);
         }

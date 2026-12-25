@@ -4,9 +4,9 @@
 
 **轻敲两下，语言就通。**
 
-**一个 102 KB 的 Windows 托盘英语助手：聊天时一键纠错讲解，任意软件里选中文字双击 Ctrl 全局互译，写错的单词自动进单词本。**
+**一个 100 KB 的 Windows 托盘英语助手：聊天时一键纠错讲解，任意软件里选中文字双击 Ctrl 全局互译，写错的单词自动进单词本。**
 
-[![Single EXE](https://img.shields.io/badge/single%20exe-101%20KB-2ea44f?style=flat-square)](#lightweight) [![Dependencies](https://img.shields.io/badge/dependencies-0%20third--party-2ea44f?style=flat-square)](#lightweight) [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4?style=flat-square&logo=windows&logoColor=white)](#requirements) [![Runtime](https://img.shields.io/badge/.NET%20Framework-4.8%20built--in-512BD4?style=flat-square)](#requirements) [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![Single EXE](https://img.shields.io/badge/single%20exe-100%20KB-2ea44f?style=flat-square)](#lightweight) [![Dependencies](https://img.shields.io/badge/dependencies-0%20third--party-2ea44f?style=flat-square)](#lightweight) [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4?style=flat-square&logo=windows&logoColor=white)](#requirements) [![Runtime](https://img.shields.io/badge/.NET%20Framework-4.8%20built--in-512BD4?style=flat-square)](#requirements) [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 [![Download](https://img.shields.io/badge/download-Windows%20exe-2563EB?style=flat-square&logo=windows&logoColor=white)](https://github.com/FairmeHIT/taplingo/releases/latest)
 
@@ -36,7 +36,7 @@
 | 你做什么 | TapLingo 做什么 | 为什么省心 |
 | --- | --- | --- |
 | 按一次 `Ctrl+Alt+E` | 输入框原地变成 `I receive the package.`，光标旁浮层用红 / 绿标出 `recieve → receive`、`teh → the`，并给中文解释 | 零确认、零按钮，直接发送；`Ctrl+Z` 可撤回 |
-| 在任意软件选中 `你好 世界`，连按两下 `Ctrl` | 光标旁浮出 `划词翻译 · 中 → 英` + 原文 + `Hello world` | 全局可用，不改原文、不抢焦点，8 秒自动淡出，剪贴板自动还原 |
+| 在任意软件选中 `你好 世界`，连按两下 `Ctrl` | 光标旁浮出 `划词翻译 · 中 → 英` + 原文 + `Hello world` | 全局可用，不改原文、不抢焦点，剪贴板自动还原；浮层支持选中复制 / 右上角「复制」，点弹窗外、× 或 Esc 才关闭 |
 | 托盘右键 →「单词本」 | 自动汇总写错的词，按出错次数排序，支持筛选、自测遮挡、导出 CSV | `recieve → receive`、`teh → the` 自动入账，可导入 Anki / Excel |
 
 ## 选一个入口
@@ -53,7 +53,7 @@
 
 1. **下载并运行**：到 [GitHub Releases](https://github.com/FairmeHIT/taplingo/releases/latest) 下载最新的单文件 `WeChatCoach.exe`，双击启动（也可以运行 `.\scripts\build.ps1` 自行构建，见[构建](#build)）。首次运行弹出设置窗：粘贴你自己的 DeepSeek API Key，点「保存」，其余保持默认。安装包内不包含任何 API Key。
 2. **写完英文按一次 `Ctrl+Alt+E`**：输入框自动变成纠错结果，旁边弹出 Review 讲解浮层，显示修改点（红底原文 → 绿底改后）、错误类型和中文解释。浮层**不会自动消失，直到你点击弹窗外或关闭它**；首次弹出不抢焦点，点击弹窗内即可选中文字并按 `Ctrl+C` 复制，也可用右上角「复制」一键复制全部，或点「×」/ 按 `Esc` 关闭。原文本来就正确时不替换，只提示「没有发现明显错误」。
-3. **划词翻译：先选中，再连按两下 `Ctrl`**：在任意软件里拖选 / 双击选词 / 全选，再快速按一下松开、再按一下（约 0.5 秒内）。英文 → 中文，中文 → 英文；光标旁浮出译文，8 秒淡出，点击关闭。
+3. **划词翻译：先选中，再连按两下 `Ctrl`**：在任意软件里拖选 / 双击选词 / 全选，再快速按一下松开、再按一下（约 0.5 秒内）。英文 → 中文，中文 → 英文；光标旁浮出译文，不会自动消失；点击弹窗内可选中文字并按 `Ctrl+C`，或用右上角「复制」一键复制全部，点弹窗外 /「×」/ 按 `Esc` 关闭。
 4. **单词本自动记**：每次纠错成功后，单词级错误自动写入单词本，浮层底部多一行「已记入单词本 · recieve → receive」。
 
 ### 双击 Ctrl 的边界
@@ -67,11 +67,11 @@
 <a id="lightweight"></a>
 ## ⚡ 超级轻量
 
-> **只有一个 exe：102 KB，0 第三方依赖，0 安装，0 后台轮询。**
+> **只有一个 exe：100 KB，0 第三方依赖，0 安装，0 后台轮询。**
 
 | 项目 | 实测 / 事实 |
 | --- | --- |
-| 程序体积 | **104,448 字节（102 KB）**，构建脚本设有 300 KB 硬预算 |
+| 程序体积 | **102,400 字节（100 KB）**，构建脚本设有 300 KB 硬预算 |
 | 分发形态 | 单个 exe，无 DLL、无安装器、无更新服务、无后台常驻服务 |
 | 第三方依赖 | **0**；只用 Windows 自带的 .NET Framework 4.8 与 Win32 / WinForms |
 | 代码规模 | 18 个 C# 文件、约 4,200 行；系统 `csc.exe` 直接编译，无 SDK / NuGet |
@@ -113,7 +113,7 @@
 - 键盘低级钩子只观察 Ctrl 键的敲击节奏，不拦截按键、不记录按键内容；左右 Ctrl 可以混按。
 - 命中后只发一次 `Ctrl+C` 读取选区并立刻还原原剪贴板；不改原文、不写历史、不进单词本。
 - 翻译方向自动判断：含中文 → 译成英文；否则含英文字母 → 译成中文。
-- 新的划词会取消上一个进行中的请求；译文浮层约 380px 宽，跟随光标位置，不抢焦点，8 秒淡出（悬停暂停），点击关闭。
+- 新的划词会取消上一个进行中的请求；译文浮层约 380px 宽，跟随光标位置，不抢焦点，不会自动消失；点击弹窗内可选中文字并 `Ctrl+C`，右上角「复制」一键复制全部，点弹窗外 /「×」/ 按 `Esc` 关闭。
 </details>
 
 <details>
@@ -146,7 +146,7 @@ cd taplingo
 ```
 
 - 只需要 Windows 自带的 `csc.exe`（.NET Framework 4.x），不需要安装 .NET SDK / NuGet。
-- 构建产物为单个 `dist\WeChatCoach.exe`，约 102 KB；超过 300 KB 预算时构建脚本会直接失败。
+- 构建产物为单个 `dist\WeChatCoach.exe`，约 100 KB；超过 300 KB 预算时构建脚本会直接失败。
 - 可执行文件名、数据目录（`WeChatEnglishCoach`）与部分环境变量沿用早期内部名，以兼容已有用户数据；仓库与产品品牌统一为 **TapLingo**。
 - 可选环境变量：`WECHAT_COACH_DATA_DIR` 指定独立数据目录（便携 / 测试隔离）；`DEEPSEEK_API_KEY` 或 `WECHAT_COACH_API_KEY` 提供 Key。
 

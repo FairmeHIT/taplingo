@@ -44,6 +44,10 @@ namespace WeChatCoach
 
         public const uint PROCESS_QUERY_LIMITED_INFORMATION = 0x1000;
         public const int SW_RESTORE = 9;
+        public const uint SWP_NOSIZE = 0x0001;
+        public const uint SWP_NOMOVE = 0x0002;
+        public const uint SWP_NOACTIVATE = 0x0010;
+        public static readonly IntPtr HWND_TOPMOST = new IntPtr(-1);
 
         public const uint CF_UNICODETEXT = 13;
         public const uint GMEM_MOVEABLE = 0x0002;
@@ -159,6 +163,9 @@ namespace WeChatCoach
 
         [DllImport("user32.dll")]
         public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        public static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
 
         [DllImport("user32.dll")]
         public static extern bool IsWindow(IntPtr hWnd);
