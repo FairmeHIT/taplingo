@@ -8,6 +8,8 @@
 
 [![Single EXE](https://img.shields.io/badge/single%20exe-98.5%20KB-2ea44f?style=flat-square)](#lightweight) [![Dependencies](https://img.shields.io/badge/dependencies-0%20third--party-2ea44f?style=flat-square)](#lightweight) [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4?style=flat-square&logo=windows&logoColor=white)](#requirements) [![Runtime](https://img.shields.io/badge/.NET%20Framework-4.8%20built--in-512BD4?style=flat-square)](#requirements) [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
+[![Download](https://img.shields.io/badge/download-Windows%20exe-2563EB?style=flat-square&logo=windows&logoColor=white)](https://github.com/FairmeHIT/taplingo/releases/latest)
+
 [English](README.md) | [简体中文](README.zh-CN.md)
 
 [功能特色](#features) · [30 秒上手](#quick-start) · [超级轻量](#lightweight) · [隐私边界](#privacy) · [构建](#build)
@@ -49,7 +51,7 @@
 <a id="quick-start"></a>
 ## 30 秒上手
 
-1. **准备程序**：运行 `.\scripts\build.ps1` 生成单文件 exe（见[构建](#build)），双击启动。首次运行弹出设置窗：粘贴 DeepSeek API Key，点「保存」，其余保持默认。
+1. **下载并运行**：到 [GitHub Releases](https://github.com/FairmeHIT/taplingo/releases/latest) 下载最新的单文件 `WeChatCoach.exe`，双击启动（也可以运行 `.\scripts\build.ps1` 自行构建，见[构建](#build)）。首次运行弹出设置窗：粘贴你自己的 DeepSeek API Key，点「保存」，其余保持默认。安装包内不包含任何 API Key。
 2. **写完英文按一次 `Ctrl+Alt+E`**：输入框自动变成纠错结果，旁边浮层显示修改点（红底原文 → 绿底改后）、错误类型和中文解释，8 秒后自动淡出（鼠标悬停暂停，点击关闭）。原文本来就正确时不替换，只提示「没有发现明显错误」。
 3. **划词翻译：先选中，再连按两下 `Ctrl`**：在任意软件里拖选 / 双击选词 / 全选，再快速按一下松开、再按一下（约 0.5 秒内）。英文 → 中文，中文 → 英文；光标旁浮出译文，8 秒淡出，点击关闭。
 4. **单词本自动记**：每次纠错成功后，单词级错误自动写入单词本，浮层底部多一行「已记入单词本 · recieve → receive」。

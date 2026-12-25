@@ -8,6 +8,8 @@
 
 [![Single EXE](https://img.shields.io/badge/single%20exe-98.5%20KB-2ea44f?style=flat-square)](#lightweight) [![Dependencies](https://img.shields.io/badge/dependencies-0%20third--party-2ea44f?style=flat-square)](#lightweight) [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4?style=flat-square&logo=windows&logoColor=white)](#requirements) [![Runtime](https://img.shields.io/badge/.NET%20Framework-4.8%20built--in-512BD4?style=flat-square)](#requirements) [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
+[![Download](https://img.shields.io/badge/download-Windows%20exe-2563EB?style=flat-square&logo=windows&logoColor=white)](https://github.com/FairmeHIT/taplingo/releases/latest)
+
 [English](README.md) | [简体中文](README.zh-CN.md)
 
 [Features](#features) · [Quick start](#quick-start) · [Super lightweight](#lightweight) · [Privacy & boundaries](#privacy) · [Build](#build)
@@ -49,7 +51,7 @@ You just typed `I recieve teh package.` in WeChat and haven't hit send:
 <a id="quick-start"></a>
 ## Quick start in 30 seconds
 
-1. **Get the binary**: run `.\scripts\build.ps1` to produce a single exe (see [Build](#build)) and double-click it. On first launch a settings window opens: paste your DeepSeek API key, click **Save**, and keep everything else at defaults.
+1. **Download & run**: grab the latest single `WeChatCoach.exe` from [GitHub Releases](https://github.com/FairmeHIT/taplingo/releases/latest) and double-click it (or build it yourself with `.\scripts\build.ps1`, see [Build](#build)). On first launch a settings window opens: paste your own DeepSeek API key, click **Save**, and keep everything else at defaults. No API key is bundled with the download.
 2. **Fix your English with one `Ctrl+Alt+E`**: type in a WeChat input box (don't send yet) and press `Ctrl+Alt+E`. The input is replaced in place; an overlay shows each change (red original → green replacement), its error type, and a Chinese explanation, then fades out after 8 seconds (hover pauses, click closes). If the text is already correct, nothing is replaced — you'll see 「没有发现明显错误」.
 3. **Translate: select first, then tap `Ctrl` twice**: in any app, drag-select / double-click a word / select all, then quickly tap and release `Ctrl`, and tap it again (within ~0.5 s). English → Chinese, Chinese → English; the translation popup appears near the caret, fades out after 8 seconds, and closes on click.
 4. **Wordbook fills itself**: after each successful correction, word-level mistakes are written automatically and the overlay adds 「已记入单词本 · recieve → receive」.
