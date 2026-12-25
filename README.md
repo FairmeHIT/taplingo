@@ -2,137 +2,139 @@
 
 # TapLingo
 
-**轻敲两下，语言就通。**
+**Tap twice. Understand everything.**
 
-**一个 98.5 KB 的 Windows 托盘英语助手：聊天时一键纠错讲解，任意软件里选中文字双击 Ctrl 全局互译，写错的单词自动进单词本。**
+**A 98.5 KB tray-sized English coach for Windows: one-hotkey correction with explanations while you chat, global double-Ctrl translation in any app, and an automatic wordbook for the words you misspell.**
 
 [![Single EXE](https://img.shields.io/badge/single%20exe-98.5%20KB-2ea44f?style=flat-square)](#lightweight) [![Dependencies](https://img.shields.io/badge/dependencies-0%20third--party-2ea44f?style=flat-square)](#lightweight) [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4?style=flat-square&logo=windows&logoColor=white)](#requirements) [![Runtime](https://img.shields.io/badge/.NET%20Framework-4.8%20built--in-512BD4?style=flat-square)](#requirements) [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
-[功能特色](#features) · [30 秒上手](#quick-start) · [超级轻量](#lightweight) · [隐私边界](#privacy) · [构建](#build)
+[English](README.md) | [简体中文](README.zh-CN.md)
+
+[Features](#features) · [Quick start](#quick-start) · [Super lightweight](#lightweight) · [Privacy & boundaries](#privacy) · [Build](#build)
 
 </div>
 
 <a id="features"></a>
-## 一句话说清
+## One sentence, all of it
 
-**TapLingo 把英语聊天最常遇到的两件事装进同一个托盘小工具：写完英文按 `Ctrl+Alt+E` 就地纠错并弹出中文讲解；在任意软件里选中文字后连按两下 `Ctrl`，立刻中英互译；写错的单词自动收进单词本。**
+**TapLingo packs the two most common English-chat chores into one tiny tray app: write your English in WeChat, press `Ctrl+Alt+E` once to fix it in place with a Chinese explanation; select text in any app and tap `Ctrl` twice to translate between English and Chinese; every misspelled word lands automatically in your wordbook.**
 
-`写完英文 → Ctrl+Alt+E → 原地纠错 + 讲解 → 直接发送`
+`Write English → Ctrl+Alt+E → fix + explain in place → hit send`
 
-`选中文字 → 轻敲两下 Ctrl → 中英互译浮层`
+`Select text → tap Ctrl twice → translation popup`
 
-不弹确认框、不需要点按钮、不打断当前窗口；不满意 `Ctrl+Z` 撤回。默认热键纠错只对微信窗口生效，划词翻译则是**全局**的——浏览器、文档、聊天窗口、记事本里都能用。
+No confirmation dialogs, no buttons to click, no stolen focus; hit `Ctrl+Z` to undo. Hotkey correction defaults to WeChat windows, while translation is **global** — it works in browsers, documents, chat windows, Notepad, anywhere.
 
-[![TapLingo 预览：左侧 Ctrl+Alt+E 纠错讲解，右侧双击 Ctrl 全局划词翻译](docs/preview.svg)](docs/preview.svg)
+[![TapLingo preview: Ctrl+Alt+E correction on the left, double-Ctrl global translation on the right](docs/preview.en.svg)](docs/preview.en.svg)
 
-## 一个场景看完
+## One scenario, all three helpers
 
-在微信里写完 `I recieve teh package.`，还没按发送：
+You just typed `I recieve teh package.` in WeChat and haven't hit send:
 
-| 你做什么 | TapLingo 做什么 | 为什么省心 |
+| What you do | What TapLingo does | Why it feels effortless |
 | --- | --- | --- |
-| 按一次 `Ctrl+Alt+E` | 输入框原地变成 `I receive the package.`，光标旁浮层用红 / 绿标出 `recieve → receive`、`teh → the`，并给中文解释 | 零确认、零按钮，直接发送；`Ctrl+Z` 可撤回 |
-| 在任意软件选中 `你好 世界`，连按两下 `Ctrl` | 光标旁浮出 `划词翻译 · 中 → 英` + 原文 + `Hello world` | 全局可用，不改原文、不抢焦点，8 秒自动淡出，剪贴板自动还原 |
-| 托盘右键 →「单词本」 | 自动汇总写错的词，按出错次数排序，支持筛选、自测遮挡、导出 CSV | `recieve → receive`、`teh → the` 自动入账，可导入 Anki / Excel |
+| Press `Ctrl+Alt+E` once | The input turns into `I receive the package.` in place; an overlay near the caret highlights `recieve → receive` and `teh → the` in red / green with Chinese explanations | Zero confirmation, zero buttons — just hit send; `Ctrl+Z` undoes it |
+| Select `你好 世界` in any app and tap `Ctrl` twice | A popup near the caret shows `划词翻译 · 中 → 英` + source + `Hello world` | Works globally; original text untouched, focus not stolen, clipboard restored, auto-fades after 8 seconds |
+| Right-click tray → Wordbook | Misspelled words are collected, ranked by frequency, filterable, with a self-test mode and CSV export | `recieve → receive` and `teh → the` are tracked automatically; import the CSV into Anki / Excel |
 
-## 选一个入口
+## Pick your entry point
 
-| 你想…… | 怎么做 |
+| I want to… | Do this |
 | --- | --- |
-| 发出去前把英文改对 | 微信输入框写完英文，按 `Ctrl+Alt+E` |
-| 随时看懂一段英文或中文 | 任意软件选中文字，连按两下 `Ctrl` |
-| 记住自己常拼错的词 | 托盘右键 →「单词本」 |
-| 看看自己常犯哪类错误 | 托盘右键 →「历史与统计」 |
+| Fix my English before sending | Type in a WeChat input box and press `Ctrl+Alt+E` |
+| Understand English or Chinese on screen | Select text in any app and tap `Ctrl` twice |
+| Remember the words I keep misspelling | Right-click tray → **Wordbook** |
+| See which mistakes I make most | Right-click tray → **History & stats** |
 
 <a id="quick-start"></a>
-## 30 秒上手
+## Quick start in 30 seconds
 
-1. **准备程序**：运行 `.\scripts\build.ps1` 生成单文件 exe（见[构建](#build)），双击启动。首次运行弹出设置窗：粘贴 DeepSeek API Key，点「保存」，其余保持默认。
-2. **写完英文按一次 `Ctrl+Alt+E`**：输入框自动变成纠错结果，旁边浮层显示修改点（红底原文 → 绿底改后）、错误类型和中文解释，8 秒后自动淡出（鼠标悬停暂停，点击关闭）。原文本来就正确时不替换，只提示「没有发现明显错误」。
-3. **划词翻译：先选中，再连按两下 `Ctrl`**：在任意软件里拖选 / 双击选词 / 全选，再快速按一下松开、再按一下（约 0.5 秒内）。英文 → 中文，中文 → 英文；光标旁浮出译文，8 秒淡出，点击关闭。
-4. **单词本自动记**：每次纠错成功后，单词级错误自动写入单词本，浮层底部多一行「已记入单词本 · recieve → receive」。
+1. **Get the binary**: run `.\scripts\build.ps1` to produce a single exe (see [Build](#build)) and double-click it. On first launch a settings window opens: paste your DeepSeek API key, click **Save**, and keep everything else at defaults.
+2. **Fix your English with one `Ctrl+Alt+E`**: type in a WeChat input box (don't send yet) and press `Ctrl+Alt+E`. The input is replaced in place; an overlay shows each change (red original → green replacement), its error type, and a Chinese explanation, then fades out after 8 seconds (hover pauses, click closes). If the text is already correct, nothing is replaced — you'll see 「没有发现明显错误」.
+3. **Translate: select first, then tap `Ctrl` twice**: in any app, drag-select / double-click a word / select all, then quickly tap and release `Ctrl`, and tap it again (within ~0.5 s). English → Chinese, Chinese → English; the translation popup appears near the caret, fades out after 8 seconds, and closes on click.
+4. **Wordbook fills itself**: after each successful correction, word-level mistakes are written automatically and the overlay adds 「已记入单词本 · recieve → receive」.
 
-### 双击 Ctrl 的边界
+### Double-Ctrl boundaries
 
-- **只认两次干净的 Ctrl 轻敲**：中间夹了别的键（如 `Ctrl+C` 连按两次）、长按 Ctrl、两次间隔超过系统双击时间（默认约 0.5 秒）都不会触发。
-- **全局生效**：不受「仅微信窗口触发」和「允许进程」限制（这两项只约束 `Ctrl+Alt+E` 热键纠错）；只跳过本程序自己的窗口。
-- 没选中文字时轻提示「没有读到选中的文字」；选中文超过 800 字不翻译并提示；纯数字 / 符号静默忽略。
-- 翻译的是当前实际选中的内容（不同软件对中文词边界的选择粒度不同，有的只选中 1 个汉字就译这 1 个字），只复制当前选区，不额外扩大选区。
-- 托盘菜单「暂停热键与划词」会同时暂停 `Ctrl+Alt+E` 与双击 Ctrl 划词翻译。
+- **Only two clean Ctrl taps count**: pressing another key in between (e.g. `Ctrl+C` twice), holding Ctrl, or a gap longer than the system double-click time (~0.5 s default) will not trigger.
+- **Global by design**: ignores 「仅微信窗口触发」 and 「允许进程」 (those settings only constrain `Ctrl+Alt+E` correction); only TapLingo's own windows are skipped.
+- Empty selection shows a toast 「没有读到选中的文字」; selections over 800 characters are not translated; digits / punctuation only are ignored silently.
+- Translates exactly what is currently selected (word-boundary behavior differs by app; some apps select only one Chinese character), copying only the selection and never expanding it.
+- The tray menu 「暂停热键与划词」 pauses both `Ctrl+Alt+E` and double-Ctrl translation.
 
 <a id="lightweight"></a>
-## ⚡ 超级轻量
+## ⚡ Super lightweight
 
-> **只有一个 exe：98.5 KB，0 第三方依赖，0 安装，0 后台轮询。**
+> **One exe: 98.5 KB. Zero third-party dependencies. Zero installation. Zero background polling.**
 
-| 项目 | 实测 / 事实 |
+| Item | Fact |
 | --- | --- |
-| 程序体积 | **100,864 字节（98.5 KB）**，构建脚本设有 300 KB 硬预算 |
-| 分发形态 | 单个 exe，无 DLL、无安装器、无更新服务、无后台常驻服务 |
-| 第三方依赖 | **0**；只用 Windows 自带的 .NET Framework 4.8 与 Win32 / WinForms |
-| 代码规模 | 18 个 C# 文件、约 4,200 行；系统 `csc.exe` 直接编译，无 SDK / NuGet |
-| 运行方式 | 常驻系统托盘，无主窗口；全事件驱动，无轮询线程，空闲 CPU ≈ 0% |
-| 运行时 | 不打包 WebView / Electron / Node / Python；Windows 10 / 11 开箱即用 |
-| 编译时间 | 单个 `scripts\build.ps1`，几秒出包，产物可复现 |
+| Binary size | **100,864 bytes (98.5 KB)**; the build script enforces a 300 KB hard budget |
+| Distribution | A single exe — no DLLs, no installer, no updater, no background service |
+| Third-party dependencies | **0**; only the built-in .NET Framework 4.8 and Win32 / WinForms that ship with Windows |
+| Codebase | 18 C# files, ~4,200 lines; compiled directly by the system `csc.exe`, no SDK / NuGet |
+| Runtime model | Lives in the system tray, no main window; fully event-driven, no polling threads, ~0% idle CPU |
+| Runtimes | No bundled WebView / Electron / Node / Python; runs out of the box on Windows 10 / 11 |
+| Build time | One `scripts\build.ps1`; reproducible output in seconds |
 
 <a id="requirements"></a>
-## 系统要求
+## Requirements
 
-- Windows 10 / 11（x64；系统自带 .NET Framework 4.8）
-- 一个 OpenAI 兼容的模型接口：默认 DeepSeek API（`https://api.deepseek.com/v1`），也可把 Base URL 指向本地 Ollama（如 `http://127.0.0.1:11434/v1`）。
+- Windows 10 / 11 (x64; .NET Framework 4.8 ships with Windows)
+- An OpenAI-compatible model endpoint: DeepSeek API by default (`https://api.deepseek.com/v1`), or point the Base URL at local Ollama (e.g. `http://127.0.0.1:11434/v1`).
 
-## 功能细节
+## Feature details
 
 <details>
-<summary><b>Ctrl+Alt+E：一键纠错 + 中文讲解</b></summary>
+<summary><b>Ctrl+Alt+E: one-hotkey correction + Chinese explanation</b></summary>
 
-- 默认只在 `weixin.exe` / `wechat.exe` 前台响应；可在设置里关闭「仅微信窗口触发」或修改「允许进程」列表。
-- 读取当前输入框文本 → DeepSeek 返回 JSON 修正方案 → 本地校验长度与改写幅度 → 通过后自动 `Ctrl+A` / `Ctrl+V` 原地替换。
-- 讲解浮层不抢焦点、不响应键盘；显示总评、逐条修改点（原文 / 改后 / 错误类型 / 中文解释），以及最多两条更自然的说法。
-- 失败、超时、401、返回异常时原文不会被改动；焦点切不回去时，修正结果会留在剪贴板并提示手动 `Ctrl+V`。
-- 热键冲突：保存设置失败会保留原热键并提示；启动时冲突会自动回退到 `ctrl+alt+e`。
-- 历史记录写入本地 `history.jsonl`，可在「历史与统计」查看高频错误类型 Top 10、导出 CSV 或清空。
+- By default, only responds when `weixin.exe` / `wechat.exe` is in the foreground; turn off 「仅微信窗口触发」 or edit the 「允许进程」 list in settings.
+- Reads the current input text → DeepSeek returns a JSON correction → local checks on length and rewrite distance → automatic `Ctrl+A` / `Ctrl+V` replacement in place.
+- The explanation overlay never steals focus and ignores the keyboard; it shows a summary, each edit (original / replacement / error type / Chinese explanation), and up to two more natural alternatives.
+- On failure, timeout, 401, or an invalid response, your original text is never modified; if focus cannot be restored, the corrected text stays on the clipboard with a prompt to press `Ctrl+V`.
+- Hotkey conflicts: if saving settings fails, the previous hotkey is kept with a warning; at startup it falls back to `ctrl+alt+e` automatically.
+- History is stored locally in `history.jsonl`; open 「历史与统计」 to see the top 10 error types, export CSV, or clear it.
 </details>
 
 <details>
-<summary><b>自动单词本：把写错的词攒起来</b></summary>
+<summary><b>Automatic wordbook: collect the words you misspell</b></summary>
 
-- 每次校验通过的纠错，会把「单词级」错误记入 `wordbook.jsonl`：单词改对（`recieve → receive`、`teh → the`、`alot → a lot`、`spll → spelling`），或 2–3 词短语里只有一个词变了（`input done → type done` 里的 `input → type`）；整句改写、语序调整、只改大小写不计。
-- 跨句同「错误 → 正确」去重累计次数（忽略大小写），保留首次示例、首次与最近出现时间。
-- 托盘右键 →「单词本」：按出错次数排序，显示错误拼写 / 正确拼写 / 次数 / 类型 / 最近出现 / 中文解释；支持筛选、自测模式（遮住正确答案）、导出 CSV、清空。
-- 首次启用时从已有 `history.jsonl` 补录一次；清空后不会再次补录。
+- After every validated correction, word-level mistakes go into `wordbook.jsonl`: a corrected word (`recieve → receive`, `teh → the`, `alot → a lot`, `spll → spelling`), or a 2–3 word phrase with a single changed word (`input done → type done` yields `input → type`); whole-sentence rewrites, reordering, and case-only edits are skipped.
+- Identical `wrong → right` pairs are deduplicated and counted across sentences (case-insensitive), keeping the first example and first / last seen timestamps.
+- Tray → 「单词本」: sorted by frequency, showing wrong spelling / correct spelling / count / type / last seen / Chinese note; supports filtering, a self-test mode (hides answers), CSV export, and clearing.
+- On first launch it backfills once from existing `history.jsonl`; clearing the wordbook prevents future backfills.
 </details>
 
 <details>
-<summary><b>全局双击 Ctrl 划词翻译</b></summary>
+<summary><b>Global double-Ctrl selection translation</b></summary>
 
-- 键盘低级钩子只观察 Ctrl 键的敲击节奏，不拦截按键、不记录按键内容；左右 Ctrl 可以混按。
-- 命中后只发一次 `Ctrl+C` 读取选区并立刻还原原剪贴板；不改原文、不写历史、不进单词本。
-- 翻译方向自动判断：含中文 → 译成英文；否则含英文字母 → 译成中文。
-- 新的划词会取消上一个进行中的请求；译文浮层约 380px 宽，跟随光标位置，不抢焦点，8 秒淡出（悬停暂停），点击关闭。
+- A low-level keyboard hook only observes the rhythm of Ctrl key presses; it never blocks keys, never records key contents, and accepts left / right Ctrl mixed.
+- On trigger it sends exactly one `Ctrl+C` to read the selection and immediately restores the clipboard; it never edits the original text, writes history, or touches the wordbook.
+- Direction is detected automatically: any Chinese → English; otherwise any English letter → Chinese.
+- A new selection cancels the previous in-flight request; the ~380 px translation popup follows the caret, never steals focus, fades out after 8 seconds (hover pauses), and closes on click.
 </details>
 
 <details>
-<summary><b>托盘与设置</b></summary>
+<summary><b>Tray and settings</b></summary>
 
-- 托盘菜单：设置、历史与统计、单词本、暂停热键与划词 / 恢复、退出。
-- 设置项：API Key（DPAPI 加密保存）、Base URL、模型、热键、超时、仅微信纠错触发、允许进程、是否保存历史；带「测试连接」和「打开数据目录」。
-- 启动参数：`--settings` 打开设置；`--history` / `--stats` 打开历史统计；`--wordbook` 打开单词本；`--debug` 记录异常堆栈。
+- Tray menu: Settings, History & stats, Wordbook, Pause / resume hotkeys & translation, Exit.
+- Settings: API key (encrypted with DPAPI), Base URL, model, hotkey, timeout, WeChat-only hotkey trigger, allowed processes, save history toggle; plus 「测试连接」 and 「打开数据目录」.
+- Startup flags: `--settings` opens settings; `--history` / `--stats` opens history & stats; `--wordbook` opens the wordbook; `--debug` logs stack traces.
 </details>
 
 <a id="privacy"></a>
-## 隐私与边界
+## Privacy & boundaries
 
-- **只发必要内容**：纠错只发当前这一条英文，划词翻译只发当前选区，不带聊天上下文、联系人或历史记录。
-- **Key 安全**：API Key 用 Windows DPAPI 当前用户加密保存在 `secret.dat`，不写入 `config.json`、不写日志、不入库。
-- **本地数据**：只写在 `%LOCALAPPDATA%\WeChatEnglishCoach\`：`config.json`、`secret.dat`、`history.jsonl`、`wordbook.jsonl`、`app.log`；日志默认只记耗时、字符数、错误码与进程名，不记原文、译文、Key。
-- **键盘钩子**：仅用于识别「双击 Ctrl」，只观察 Ctrl 的按下 / 松开节奏，不拦截、不记录其他按键内容、不做自动监听或输入建议。
-- **不改微信**：不注入客户端、不读写微信安装目录、不 Hook 网络或内存；只依赖系统热键、剪贴板和模拟用户按键。
-- **安全限制**：剪贴板只备份纯文本，原剪贴板若是图片 / 文件会被清空；请自行确认模型返回内容后再发送。
-- **独立项目**：TapLingo 是第三方开源工具，与腾讯 / 微信官方无关。
+- **Only necessary text leaves the machine**: correction sends just the current English message; translation sends just the current selection. No chat context, contacts, or history are attached.
+- **Key safety**: the API key is encrypted for the current Windows user with DPAPI in `secret.dat`; it is never written to `config.json`, logs, or the repository.
+- **Local data**: written only to `%LOCALAPPDATA%\WeChatEnglishCoach\`: `config.json`, `secret.dat`, `history.jsonl`, `wordbook.jsonl`, `app.log`. Logs record timing, character counts, error codes, and process names — never source text, translations, or keys.
+- **Keyboard hook**: used solely to detect "tap Ctrl twice"; it observes only Ctrl down / up timing, never blocks or records other keys, and does no typing surveillance or auto-suggestions.
+- **WeChat untouched**: no client injection, no reading or writing its install directory, no network or memory hooking; relies only on system hotkeys, the clipboard, and simulated user key presses.
+- **Limits**: clipboard backup is plain text only — an image / file clipboard will be cleared; always review the model's output before sending.
+- **Independent project**: TapLingo is a third-party open-source tool, not affiliated with Tencent or WeChat.
 
 <a id="build"></a>
-## 构建与运行
+## Build & run
 
 ```powershell
 git clone https://github.com/FairmeHIT/taplingo.git
@@ -141,35 +143,35 @@ cd taplingo
 .\dist\WeChatCoach.exe
 ```
 
-- 只需要 Windows 自带的 `csc.exe`（.NET Framework 4.x），不需要安装 .NET SDK / NuGet。
-- 构建产物为单个 `dist\WeChatCoach.exe`，约 98.5 KB；超过 300 KB 预算时构建脚本会直接失败。
-- 可执行文件名、数据目录（`WeChatEnglishCoach`）与部分环境变量沿用早期内部名，以兼容已有用户数据；仓库与产品品牌统一为 **TapLingo**。
-- 可选环境变量：`WECHAT_COACH_DATA_DIR` 指定独立数据目录（便携 / 测试隔离）；`DEEPSEEK_API_KEY` 或 `WECHAT_COACH_API_KEY` 提供 Key。
+- Requires only the system `csc.exe` from .NET Framework 4.x — no .NET SDK or NuGet.
+- Output is a single `dist\WeChatCoach.exe`, about 98.5 KB; the build script fails if it exceeds the 300 KB budget.
+- The executable filename, data directory (`WeChatEnglishCoach`), and some environment variables keep their earlier internal names for compatibility with existing user data; the repository and product brand are **TapLingo**.
+- Optional environment variables: `WECHAT_COACH_DATA_DIR` sets a separate data directory (portable / isolated tests); `DEEPSEEK_API_KEY` or `WECHAT_COACH_API_KEY` supplies the key.
 
 <details>
-<summary><b>目录结构</b></summary>
+<summary><b>Repository layout</b></summary>
 
 ```text
 taplingo/
-  src/                 18 个 C# 5 源文件，平铺一层
-    Program.cs           入口、单实例、全局异常兜底
-    TrayApplicationContext.cs  托盘菜单、主流程、划词流程、生命周期
-    HotkeyManager.cs     RegisterHotKey 热键注册与消息分发
-    KeyboardDoubleTapWatcher.cs / DoubleCtrlDetector.cs  双击 Ctrl 识别
-    TextCapture.cs       剪贴板取词、选区复制与回写
-    DeepSeekClient.cs    OpenAI 兼容 HTTP 调用（纠错 / 翻译）
-    Prompt.cs           纠错提示词与返回字段校验
-    OverlayForm.cs / TranslateOverlay.cs  不抢焦点的讲解/翻译浮层
-    WordbookStore.cs / WordbookForm.cs    自动单词本
-    HistoryStore.cs / HistoryForm.cs      历史记录与统计
-    SettingsForm.cs     设置窗口
-    AppConfig.cs        配置与 DPAPI Key 存储
-    NativeMethods.cs    Win32 P/Invoke
-    Translator.cs       翻译方向判断与结果清理
-  assets/              app.ico、app.manifest
-  scripts/build.ps1    csc 编译 + 300 KB 体积预算检查
-  tests/cases.json     11 条纠错回归样例
-  docs/preview.svg     README 预览图
+  src/                 18 C# 5 source files, flat layout
+    Program.cs            entry point, single instance, global exception guard
+    TrayApplicationContext.cs  tray menu, main flows, translation flow, lifecycle
+    HotkeyManager.cs     RegisterHotKey registration and message dispatch
+    KeyboardDoubleTapWatcher.cs / DoubleCtrlDetector.cs  double-Ctrl detection
+    TextCapture.cs       clipboard capture, selection copy, and write-back
+    DeepSeekClient.cs    OpenAI-compatible HTTP calls (correction / translation)
+    Prompt.cs            correction prompt and response validation
+    OverlayForm.cs / TranslateOverlay.cs  non-activating explanation / translation overlays
+    WordbookStore.cs / WordbookForm.cs    automatic wordbook
+    HistoryStore.cs / HistoryForm.cs      history and stats
+    SettingsForm.cs      settings window
+    AppConfig.cs         config and DPAPI key storage
+    NativeMethods.cs     Win32 P/Invoke
+    Translator.cs        translation direction and result cleanup
+  assets/              app.ico, app.manifest
+  scripts/build.ps1    csc build + 300 KB size budget check
+  tests/cases.json     11 correction regression cases
+  docs/preview.en.svg  English README preview (docs/preview.svg for Chinese)
 ```
 
 </details>

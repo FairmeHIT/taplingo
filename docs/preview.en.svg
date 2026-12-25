@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="1280" height="680" role="img" aria-label="TapLingo preview: Ctrl+Alt+E correction with explanations, global double-Ctrl translation, 98.5 KB single exe">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8FAFF"/>
+      <stop offset="0.55" stop-color="#F1F7FF"/>
+      <stop offset="1" stop-color="#EEFBF8"/>
+    </linearGradient>
+    <linearGradient id="logo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="strip" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#13233F"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <filter id="floatShadow" x="-12%" y="-12%" width="124%" height="136%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.12"/>
+    </filter>
+    <style>
+      .sans { font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+      .mono { font-family: "Cascadia Code", "Consolas", "SFMono-Regular", monospace; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="680" rx="28" fill="url(#bg)"/>
+  <circle cx="1190" cy="70" r="120" fill="#DBEAFE" opacity="0.45"/>
+  <circle cx="90" cy="610" r="150" fill="#CCFBF1" opacity="0.35"/>
+  <circle cx="640" cy="120" r="8" fill="#93C5FD" opacity="0.6"/>
+  <circle cx="1210" cy="580" r="6" fill="#5EEAD4" opacity="0.7"/>
+
+  <!-- Header -->
+  <rect x="52" y="38" width="58" height="58" rx="16" fill="url(#logo)"/>
+  <text x="81" y="78" text-anchor="middle" class="sans" font-size="32" font-weight="800" fill="#FFFFFF">T</text>
+  <text x="128" y="66" class="sans" font-size="36" font-weight="800" fill="#0F172A">TapLingo</text>
+  <text x="128" y="92" class="sans" font-size="15" fill="#64748B">Tap twice. Understand everything.</text>
+
+  <rect x="882" y="48" width="350" height="38" rx="19" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <circle cx="904" cy="67" r="5" fill="#10B981"/>
+  <text x="918" y="72" class="sans" font-size="15" font-weight="700" fill="#047857">98.5 KB · single exe · 0 dependencies</text>
+
+  <!-- Left card: Ctrl+Alt+E correction -->
+  <rect x="48" y="140" width="574" height="450" rx="24" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#cardShadow)"/>
+  <circle cx="80" cy="178" r="5" fill="#2563EB"/>
+  <rect x="94" y="162" width="112" height="30" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="150" y="182" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#1D4ED8">Ctrl + Alt + E</text>
+  <text x="222" y="183" class="sans" font-size="18" font-weight="700" fill="#0F172A">Fix &amp; explain your English</text>
+
+  <!-- Original -> corrected message -->
+  <rect x="76" y="210" width="518" height="116" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="98" y="244" class="sans" font-size="12" font-weight="700" fill="#94A3B8">ORIGINAL</text>
+  <text x="98" y="274" class="sans" font-size="21" fill="#334155">I <tspan fill="#DC2626" font-weight="700" text-decoration="line-through">recieve</tspan> <tspan fill="#DC2626" font-weight="700" text-decoration="line-through">teh</tspan> package.</text>
+  <text x="98" y="307" class="sans" font-size="21" font-weight="700" fill="#15803D">I receive the package.</text>
+  <path d="M520 246 L536 246 M530 240 L536 246 L530 252" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Explanation overlay mock -->
+  <rect x="76" y="344" width="518" height="218" rx="16" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1.5" filter="url(#floatShadow)"/>
+  <rect x="76" y="344" width="6" height="218" rx="3" fill="#3B82F6"/>
+  <text x="100" y="378" class="sans" font-size="16" font-weight="800" fill="#1D4ED8">Correction applied · Ctrl+Z to undo</text>
+
+  <text x="100" y="410" class="sans" font-size="13" font-weight="700" fill="#64748B">1.</text>
+  <rect x="120" y="392" width="74" height="26" rx="6" fill="#FEE2E2"/>
+  <text x="157" y="410" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#B91C1C">recieve</text>
+  <text x="202" y="410" class="sans" font-size="15" fill="#94A3B8">→</text>
+  <rect x="222" y="392" width="70" height="26" rx="6" fill="#DCFCE7"/>
+  <text x="257" y="410" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#166534">receive</text>
+  <rect x="302" y="392" width="62" height="26" rx="6" fill="#EFF6FF"/>
+  <text x="333" y="410" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#2563EB">spelling</text>
+  <text x="120" y="432" class="sans" font-size="12" fill="#64748B">“i” before “e” in “receive”.</text>
+
+  <text x="100" y="464" class="sans" font-size="13" font-weight="700" fill="#64748B">2.</text>
+  <rect x="120" y="446" width="44" height="26" rx="6" fill="#FEE2E2"/>
+  <text x="142" y="464" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#B91C1C">teh</text>
+  <text x="174" y="464" class="sans" font-size="15" fill="#94A3B8">→</text>
+  <rect x="194" y="446" width="44" height="26" rx="6" fill="#DCFCE7"/>
+  <text x="216" y="464" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#166534">the</text>
+  <rect x="248" y="446" width="62" height="26" rx="6" fill="#EFF6FF"/>
+  <text x="279" y="464" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#2563EB">spelling</text>
+
+  <line x1="100" y1="490" x2="570" y2="490" stroke="#F1F5F9"/>
+  <circle cx="106" cy="524" r="4" fill="#10B981"/>
+  <text x="120" y="529" class="sans" font-size="13" font-weight="700" fill="#059669">Saved to wordbook · recieve → receive</text>
+
+  <!-- Right card: double Ctrl translation -->
+  <rect x="658" y="140" width="574" height="450" rx="24" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#cardShadow)"/>
+  <circle cx="690" cy="178" r="5" fill="#14B8A6"/>
+  <rect x="704" y="162" width="46" height="30" rx="8" fill="#F0FDFA" stroke="#99F6E4"/>
+  <text x="727" y="182" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#0F766E">Ctrl</text>
+  <rect x="756" y="162" width="46" height="30" rx="8" fill="#F0FDFA" stroke="#99F6E4"/>
+  <text x="779" y="182" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#0F766E">Ctrl</text>
+  <text x="816" y="183" class="sans" font-size="18" font-weight="700" fill="#0F172A">Select text, translate anywhere</text>
+
+  <!-- Any-app selected text mock -->
+  <rect x="686" y="210" width="518" height="116" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="708" y="242" class="sans" font-size="12" font-weight="700" fill="#94A3B8">ANY APP · Browser / Docs / Chat</text>
+  <rect x="704" y="260" width="118" height="38" rx="6" fill="#DBEAFE"/>
+  <text x="714" y="287" class="sans" font-size="23" font-weight="700" fill="#1E3A8A">你好 世界</text>
+  <text x="836" y="287" class="sans" font-size="14" fill="#94A3B8">← select, then tap Ctrl twice</text>
+
+  <!-- Translation overlay mock -->
+  <rect x="716" y="344" width="492" height="218" rx="16" fill="#FFFFFF" stroke="#CCFBF1" stroke-width="1.5" filter="url(#floatShadow)"/>
+  <rect x="716" y="344" width="6" height="218" rx="3" fill="#14B8A6"/>
+  <text x="744" y="380" class="sans" font-size="17" font-weight="800" fill="#0F766E">Translation · ZH → EN</text>
+  <text x="744" y="416" class="sans" font-size="13" fill="#94A3B8">Source　你好 世界</text>
+  <line x1="744" y1="432" x2="1184" y2="432" stroke="#F1F5F9"/>
+  <text x="744" y="482" class="sans" font-size="30" font-weight="800" fill="#0F172A">Hello world</text>
+  <text x="744" y="530" class="sans" font-size="12" fill="#64748B">Never steals focus · auto-fades in 8s · click to close · clipboard restored</text>
+
+  <!-- Bottom lightweight strip -->
+  <rect x="48" y="612" width="1184" height="46" rx="14" fill="url(#strip)"/>
+  <text x="84" y="641" class="sans" font-size="15" fill="#CBD5E1"><tspan font-weight="800" fill="#FFFFFF">98.5 KB</tspan> single exe</text>
+  <circle cx="330" cy="635" r="2.5" fill="#475569"/>
+  <text x="354" y="641" class="sans" font-size="15" fill="#CBD5E1"><tspan font-weight="800" fill="#FFFFFF">0</tspan> third-party dependencies</text>
+  <circle cx="612" cy="635" r="2.5" fill="#475569"/>
+  <text x="636" y="641" class="sans" font-size="15" fill="#CBD5E1"><tspan font-weight="800" fill="#FFFFFF">0</tspan> install · no SDK / NuGet</text>
+  <circle cx="884" cy="635" r="2.5" fill="#475569"/>
+  <text x="908" y="641" class="sans" font-size="15" fill="#CBD5E1"><tspan font-weight="800" fill="#FFFFFF">~4,200</tspan> lines of C# · 18 files</text>
+</svg>
