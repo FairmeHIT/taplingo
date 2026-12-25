@@ -4,9 +4,9 @@
 
 **轻敲两下，语言就通。**
 
-**一个 98.5 KB 的 Windows 托盘英语助手：聊天时一键纠错讲解，任意软件里选中文字双击 Ctrl 全局互译，写错的单词自动进单词本。**
+**一个 102 KB 的 Windows 托盘英语助手：聊天时一键纠错讲解，任意软件里选中文字双击 Ctrl 全局互译，写错的单词自动进单词本。**
 
-[![Single EXE](https://img.shields.io/badge/single%20exe-98.5%20KB-2ea44f?style=flat-square)](#lightweight) [![Dependencies](https://img.shields.io/badge/dependencies-0%20third--party-2ea44f?style=flat-square)](#lightweight) [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4?style=flat-square&logo=windows&logoColor=white)](#requirements) [![Runtime](https://img.shields.io/badge/.NET%20Framework-4.8%20built--in-512BD4?style=flat-square)](#requirements) [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![Single EXE](https://img.shields.io/badge/single%20exe-101%20KB-2ea44f?style=flat-square)](#lightweight) [![Dependencies](https://img.shields.io/badge/dependencies-0%20third--party-2ea44f?style=flat-square)](#lightweight) [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D4?style=flat-square&logo=windows&logoColor=white)](#requirements) [![Runtime](https://img.shields.io/badge/.NET%20Framework-4.8%20built--in-512BD4?style=flat-square)](#requirements) [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 [![Download](https://img.shields.io/badge/download-Windows%20exe-2563EB?style=flat-square&logo=windows&logoColor=white)](https://github.com/FairmeHIT/taplingo/releases/latest)
 
@@ -52,7 +52,7 @@
 ## 30 秒上手
 
 1. **下载并运行**：到 [GitHub Releases](https://github.com/FairmeHIT/taplingo/releases/latest) 下载最新的单文件 `WeChatCoach.exe`，双击启动（也可以运行 `.\scripts\build.ps1` 自行构建，见[构建](#build)）。首次运行弹出设置窗：粘贴你自己的 DeepSeek API Key，点「保存」，其余保持默认。安装包内不包含任何 API Key。
-2. **写完英文按一次 `Ctrl+Alt+E`**：输入框自动变成纠错结果，旁边浮层显示修改点（红底原文 → 绿底改后）、错误类型和中文解释，8 秒后自动淡出（鼠标悬停暂停，点击关闭）。原文本来就正确时不替换，只提示「没有发现明显错误」。
+2. **写完英文按一次 `Ctrl+Alt+E`**：输入框自动变成纠错结果，旁边弹出 Review 讲解浮层，显示修改点（红底原文 → 绿底改后）、错误类型和中文解释。浮层**不会自动消失，直到你点击弹窗外或关闭它**；首次弹出不抢焦点，点击弹窗内即可选中文字并按 `Ctrl+C` 复制，也可用右上角「复制」一键复制全部，或点「×」/ 按 `Esc` 关闭。原文本来就正确时不替换，只提示「没有发现明显错误」。
 3. **划词翻译：先选中，再连按两下 `Ctrl`**：在任意软件里拖选 / 双击选词 / 全选，再快速按一下松开、再按一下（约 0.5 秒内）。英文 → 中文，中文 → 英文；光标旁浮出译文，8 秒淡出，点击关闭。
 4. **单词本自动记**：每次纠错成功后，单词级错误自动写入单词本，浮层底部多一行「已记入单词本 · recieve → receive」。
 
@@ -67,11 +67,11 @@
 <a id="lightweight"></a>
 ## ⚡ 超级轻量
 
-> **只有一个 exe：98.5 KB，0 第三方依赖，0 安装，0 后台轮询。**
+> **只有一个 exe：102 KB，0 第三方依赖，0 安装，0 后台轮询。**
 
 | 项目 | 实测 / 事实 |
 | --- | --- |
-| 程序体积 | **100,864 字节（98.5 KB）**，构建脚本设有 300 KB 硬预算 |
+| 程序体积 | **104,448 字节（102 KB）**，构建脚本设有 300 KB 硬预算 |
 | 分发形态 | 单个 exe，无 DLL、无安装器、无更新服务、无后台常驻服务 |
 | 第三方依赖 | **0**；只用 Windows 自带的 .NET Framework 4.8 与 Win32 / WinForms |
 | 代码规模 | 18 个 C# 文件、约 4,200 行；系统 `csc.exe` 直接编译，无 SDK / NuGet |
@@ -92,7 +92,7 @@
 
 - 默认只在 `weixin.exe` / `wechat.exe` 前台响应；可在设置里关闭「仅微信窗口触发」或修改「允许进程」列表。
 - 读取当前输入框文本 → DeepSeek 返回 JSON 修正方案 → 本地校验长度与改写幅度 → 通过后自动 `Ctrl+A` / `Ctrl+V` 原地替换。
-- 讲解浮层不抢焦点、不响应键盘；显示总评、逐条修改点（原文 / 改后 / 错误类型 / 中文解释），以及最多两条更自然的说法。
+- 讲解浮层（Review）首次弹出不抢焦点，且不会自动消失：点击弹窗内可选中文字并 `Ctrl+C` / `Ctrl+A`，右上角「复制」一键复制全部，点「×」、按 `Esc` 或点击弹窗外关闭；显示总评、逐条修改点（原文 / 改后 / 错误类型 / 中文解释），以及最多两条更自然的说法。
 - 失败、超时、401、返回异常时原文不会被改动；焦点切不回去时，修正结果会留在剪贴板并提示手动 `Ctrl+V`。
 - 热键冲突：保存设置失败会保留原热键并提示；启动时冲突会自动回退到 `ctrl+alt+e`。
 - 历史记录写入本地 `history.jsonl`，可在「历史与统计」查看高频错误类型 Top 10、导出 CSV 或清空。
@@ -146,7 +146,7 @@ cd taplingo
 ```
 
 - 只需要 Windows 自带的 `csc.exe`（.NET Framework 4.x），不需要安装 .NET SDK / NuGet。
-- 构建产物为单个 `dist\WeChatCoach.exe`，约 98.5 KB；超过 300 KB 预算时构建脚本会直接失败。
+- 构建产物为单个 `dist\WeChatCoach.exe`，约 102 KB；超过 300 KB 预算时构建脚本会直接失败。
 - 可执行文件名、数据目录（`WeChatEnglishCoach`）与部分环境变量沿用早期内部名，以兼容已有用户数据；仓库与产品品牌统一为 **TapLingo**。
 - 可选环境变量：`WECHAT_COACH_DATA_DIR` 指定独立数据目录（便携 / 测试隔离）；`DEEPSEEK_API_KEY` 或 `WECHAT_COACH_API_KEY` 提供 Key。
 
@@ -163,7 +163,7 @@ taplingo/
     TextCapture.cs       剪贴板取词、选区复制与回写
     DeepSeekClient.cs    OpenAI 兼容 HTTP 调用（纠错 / 翻译）
     Prompt.cs           纠错提示词与返回字段校验
-    OverlayForm.cs / TranslateOverlay.cs  不抢焦点的讲解/翻译浮层
+    OverlayForm.cs / TranslateOverlay.cs  讲解（可复制）/ 划词翻译浮层
     WordbookStore.cs / WordbookForm.cs    自动单词本
     HistoryStore.cs / HistoryForm.cs      历史记录与统计
     SettingsForm.cs     设置窗口

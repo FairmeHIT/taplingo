@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="1280" height="680" role="img" aria-label="TapLingo 预览：Ctrl+Alt+E 一键纠错讲解，双击 Ctrl 全局划词翻译，98.5 KB 单文件 exe">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="1280" height="680" role="img" aria-label="TapLingo 预览：Ctrl+Alt+E 一键纠错讲解，双击 Ctrl 全局划词翻译，102 KB 单文件 exe">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#F8FAFF"/>
@@ -39,7 +39,7 @@
 
   <rect x="882" y="48" width="350" height="38" rx="19" fill="#ECFDF5" stroke="#A7F3D0"/>
   <circle cx="904" cy="67" r="5" fill="#10B981"/>
-  <text x="918" y="72" class="sans" font-size="15" font-weight="700" fill="#047857">98.5 KB · 单文件 exe · 0 第三方依赖</text>
+  <text x="918" y="72" class="sans" font-size="15" font-weight="700" fill="#047857">102 KB · 单文件 exe · 0 第三方依赖</text>
 
   <!-- Left card: Ctrl+Alt+E correction -->
   <rect x="48" y="140" width="574" height="450" rx="24" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#cardShadow)"/>
@@ -110,7 +110,7 @@
 
   <!-- Bottom lightweight strip -->
   <rect x="48" y="612" width="1184" height="46" rx="14" fill="url(#strip)"/>
-  <text x="86" y="641" class="sans" font-size="16" fill="#CBD5E1"><tspan font-weight="800" fill="#FFFFFF">98.5 KB</tspan> 单文件 exe</text>
+  <text x="86" y="641" class="sans" font-size="16" fill="#CBD5E1"><tspan font-weight="800" fill="#FFFFFF">102 KB</tspan> 单文件 exe</text>
   <circle cx="342" cy="635" r="2.5" fill="#475569"/>
   <text x="366" y="641" class="sans" font-size="16" fill="#CBD5E1"><tspan font-weight="800" fill="#FFFFFF">0</tspan> 第三方依赖</text>
   <circle cx="556" cy="635" r="2.5" fill="#475569"/>

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 namespace WeChatCoach
@@ -132,20 +133,26 @@ namespace WeChatCoach
     }
 
     /// <summary>
-    /// 讲解浮层：约 420px 宽、跟随光标、不抢焦点、无按钮；8 秒后淡出（悬停暂停计时），点击即关闭。
+    /// 纠错讲解浮层：约 420px 宽、跟随光标、首次显示不抢焦点；不会自动消失。
+    /// 点击弹窗内可选中文字并 Ctrl+C / Ctrl+A，右上角可一键复制全部或关闭；点击弹窗外或按 Esc 关闭。
     /// 内容：标题 + summary_zh + 修改点（before 红底 / after 绿底 / [type] 蓝字 / explain 灰字）+ 更自然的说法。
     /// </summary>
-    public class CoachOverlay : NoActivateForm
+    public class CoachOverlay : Form
     {
         private readonly float _scale;
+        private readonly Point _anchor;
         private readonly RichTextBox _rtb;
-        private readonly Timer _closeTimer;
-        private readonly Timer _fadeTimer;
+        private readonly Button _copyBtn;
+        private readonly Button _closeBtn;
+        private readonly Timer _copyFeedbackTimer;
+        private readonly ToolTip _tip;
         private readonly Font _titleFont;
         private readonly Font _boldFont;
         private readonly Font _normalFont;
         private readonly Font _smallFont;
-        private bool _fading;
+        private readonly Font _buttonFont;
+        private NativeMethods.LowLevelMouseProc _mouseProc;
+        private IntPtr _mouseHook = IntPtr.Zero;
 
         public CoachOverlay(Suggestion sug, bool replaced, Point anchor, List<string> learnedWords)
         {
@@ -153,6 +160,8 @@ namespace WeChatCoach
             using (Graphics g = Graphics.FromHwnd(IntPtr.Zero)) { scale = g.DpiX / 96f; }
             if (scale <= 0) scale = 1f;
             _scale = scale;
+            _anchor = anchor;
+            this.AutoScaleMode = AutoScaleMode.None;
 
             FormBorderStyle = FormBorderStyle.None;
             TopMost = true;
@@ -160,11 +169,20 @@ namespace WeChatCoach
             StartPosition = FormStartPosition.Manual;
             BackColor = Color.FromArgb(252, 252, 253);
             DoubleBuffered = true;
+            KeyPreview = true;
 
             _titleFont = new Font("Microsoft YaHei UI", 10.5f, FontStyle.Bold);
             _boldFont = new Font("Microsoft YaHei UI", 9.5f, FontStyle.Bold);
             _normalFont = new Font("Microsoft YaHei UI", 9.5f);
             _smallFont = new Font("Microsoft YaHei UI", 8.5f);
+            _buttonFont = new Font("Microsoft YaHei UI", 8.5f);
+
+            int pad = S(14);
+            int formW = S(420);
+            int top = S(10);
+            int headerH = S(24);
+            int rtbTop = top + headerH + S(4);
+            int btnGap = S(4);
 
             _rtb = new RichTextBox();
             _rtb.ReadOnly = true;
@@ -172,17 +190,54 @@ namespace WeChatCoach
             _rtb.TabStop = false;
             _rtb.BackColor = BackColor;
             _rtb.DetectUrls = false;
-            _rtb.ShortcutsEnabled = false;
+            _rtb.ShortcutsEnabled = true;
+            _rtb.HideSelection = false;
             _rtb.WordWrap = true;
             _rtb.ScrollBars = RichTextBoxScrollBars.None;
             _rtb.Font = _normalFont;
-            this.Controls.Add(_rtb);
-
-            int pad = S(14);
-            int formW = S(420);
-            _rtb.Location = new Point(pad, pad);
+            _rtb.Location = new Point(pad, rtbTop);
             _rtb.Width = formW - 2 * pad;
             _rtb.Height = S(100);
+            this.Controls.Add(_rtb);
+
+            Label brand = new Label();
+            brand.Text = "TapLingo";
+            brand.Font = _smallFont;
+            brand.ForeColor = Color.FromArgb(125, 132, 142);
+            brand.AutoSize = true;
+            brand.BackColor = BackColor;
+            brand.Location = new Point(pad, top + S(4));
+            this.Controls.Add(brand);
+
+            _closeBtn = new Button();
+            _closeBtn.Text = "×";
+            _closeBtn.Font = _titleFont;
+            StyleFlatButton(_closeBtn);
+            _closeBtn.Size = new Size(headerH, headerH);
+            _closeBtn.Location = new Point(formW - pad - _closeBtn.Width, top);
+            _closeBtn.Click += delegate { Close(); };
+            this.Controls.Add(_closeBtn);
+
+            _copyBtn = new Button();
+            _copyBtn.Text = "复制";
+            _copyBtn.Font = _buttonFont;
+            StyleFlatButton(_copyBtn);
+            _copyBtn.Size = new Size(S(52), headerH);
+            _copyBtn.Location = new Point(_closeBtn.Left - btnGap - _copyBtn.Width, top);
+            _copyBtn.Click += delegate { CopyAll(); };
+            this.Controls.Add(_copyBtn);
+
+            _tip = new ToolTip();
+            _tip.SetToolTip(_copyBtn, "复制全部内容");
+            _tip.SetToolTip(_closeBtn, "关闭（Esc）");
+
+            _copyFeedbackTimer = new Timer();
+            _copyFeedbackTimer.Interval = 1200;
+            _copyFeedbackTimer.Tick += delegate
+            {
+                _copyFeedbackTimer.Stop();
+                _copyBtn.Text = "复制";
+            };
 
             // 先让句柄就位，再填内容并测量高度（Show 之前也能算）
             IntPtr h1 = this.Handle;
@@ -196,7 +251,8 @@ namespace WeChatCoach
             try { endY = endIdx >= 0 ? _rtb.GetPositionFromCharIndex(endIdx).Y : 0; }
             catch { endY = S(60); }
             int full = endY + S(26);
-            int maxBody = S(480) - 2 * pad;
+            int maxBody = S(480) - rtbTop - pad;
+            if (maxBody < S(60)) maxBody = S(60);
             if (full > maxBody)
             {
                 _rtb.ScrollBars = RichTextBoxScrollBars.Vertical;
@@ -206,7 +262,10 @@ namespace WeChatCoach
             {
                 _rtb.Height = Math.Max(S(30), full);
             }
-            int formH = _rtb.Height + 2 * pad;
+            int formH = rtbTop + _rtb.Height + pad;
+
+            // 保持初始显示在顶部（不因末尾追加文本/插入符位置而滚到底部）
+            try { _rtb.Select(0, 0); _rtb.ScrollToCaret(); } catch { }
 
             Rectangle wa = Screen.FromPoint(anchor).WorkingArea;
             int x = anchor.X + S(18);
@@ -216,31 +275,31 @@ namespace WeChatCoach
             if (y + formH > wa.Bottom) y = anchor.Y - formH - S(16);
             if (y < wa.Top) y = wa.Top;
             this.Bounds = new Rectangle(x, y, formW, formH);
+        }
 
-            _closeTimer = new Timer();
-            _closeTimer.Interval = 8000;
-            _closeTimer.Tick += delegate { _closeTimer.Stop(); StartFade(); };
-            _fadeTimer = new Timer();
-            _fadeTimer.Interval = 40;
-            _fadeTimer.Tick += delegate
+        protected override bool ShowWithoutActivation { get { return true; } }
+
+        protected override CreateParams CreateParams
+        {
+            get
             {
-                double o = this.Opacity - 0.12;
-                if (o <= 0.05)
-                {
-                    _fadeTimer.Stop();
-                    Close();
-                }
-                else
-                {
-                    this.Opacity = o;
-                }
-            };
-            this.MouseEnter += delegate { if (!_fadeTimer.Enabled) _closeTimer.Stop(); };
-            this.MouseLeave += delegate { if (!_fadeTimer.Enabled && Visible) _closeTimer.Start(); };
-            _rtb.MouseEnter += delegate { if (!_fadeTimer.Enabled) _closeTimer.Stop(); };
-            _rtb.MouseLeave += delegate { if (!_fadeTimer.Enabled && Visible) _closeTimer.Start(); };
-            this.MouseDown += delegate { Close(); };
-            _rtb.MouseDown += delegate { Close(); };
+                CreateParams cp = base.CreateParams;
+                cp.ExStyle |= 0x00000080; // WS_EX_TOOLWINDOW（不加 WS_EX_NOACTIVATE，点击后可以选中并复制）
+                return cp;
+            }
+        }
+
+        private static void StyleFlatButton(Button b)
+        {
+            b.FlatStyle = FlatStyle.Flat;
+            b.FlatAppearance.BorderSize = 0;
+            b.FlatAppearance.MouseOverBackColor = Color.FromArgb(232, 238, 246);
+            b.FlatAppearance.MouseDownBackColor = Color.FromArgb(219, 228, 240);
+            b.BackColor = Color.FromArgb(252, 252, 253);
+            b.ForeColor = Color.FromArgb(55, 65, 81);
+            b.TabStop = false;
+            b.Cursor = Cursors.Hand;
+            b.UseVisualStyleBackColor = false;
         }
 
         private int S(int px)
@@ -310,10 +369,77 @@ namespace WeChatCoach
             _rtb.AppendText(text);
         }
 
+        private void CopyAll()
+        {
+            try
+            {
+                string text = _rtb.Text.TrimEnd('\r', '\n');
+                if (text.Length > 0) Clipboard.SetText(text);
+                _copyBtn.Text = "已复制";
+            }
+            catch (Exception ex)
+            {
+                AppLog.Error("overlay copy failed", ex);
+                _copyBtn.Text = "复制失败";
+            }
+            _copyFeedbackTimer.Stop();
+            _copyFeedbackTimer.Start();
+        }
+
         protected override void OnShown(EventArgs e)
         {
             base.OnShown(e);
-            _closeTimer.Start();
+            RefitAfterShown();
+            InstallMouseHook();
+        }
+
+        /// <summary>Show 之后 RichTextBox 才完成换行布局，此时重新按实际内容高度调整窗体大小并保持不超出屏幕。</summary>
+        private void RefitAfterShown()
+        {
+            int endIdx = _rtb.TextLength - 1;
+            if (endIdx > 0 && _rtb.Text[endIdx] == '\n') endIdx--;
+            int endY;
+            try { endY = endIdx >= 0 ? _rtb.GetPositionFromCharIndex(endIdx).Y : 0; }
+            catch { return; }
+            int pad = S(14);
+            int top = S(10);
+            int headerH = S(24);
+            int rtbTop = top + headerH + S(4);
+            int full = endY + S(26);
+            int maxBody = S(480) - rtbTop - pad;
+            if (maxBody < S(60)) maxBody = S(60);
+            if (full > maxBody)
+            {
+                _rtb.ScrollBars = RichTextBoxScrollBars.Vertical;
+                _rtb.Height = maxBody;
+            }
+            else
+            {
+                _rtb.ScrollBars = RichTextBoxScrollBars.None;
+                _rtb.Height = Math.Max(S(30), full);
+            }
+            int formH = rtbTop + _rtb.Height + pad;
+            int formW = S(420);
+            Rectangle wa = Screen.FromPoint(_anchor).WorkingArea;
+            int x = _anchor.X + S(18);
+            int y = _anchor.Y + S(26);
+            if (x + formW > wa.Right) x = wa.Right - formW;
+            if (x < wa.Left) x = wa.Left;
+            if (y + formH > wa.Bottom) y = _anchor.Y - formH - S(16);
+            if (y < wa.Top) y = wa.Top;
+            this.Bounds = new Rectangle(x, y, formW, formH);
+            try { _rtb.Select(0, 0); _rtb.ScrollToCaret(); } catch { }
+        }
+
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Escape)
+            {
+                e.Handled = true;
+                Close();
+                return;
+            }
+            base.OnKeyDown(e);
         }
 
         protected override void OnPaint(PaintEventArgs e)
@@ -323,23 +449,82 @@ namespace WeChatCoach
                 e.Graphics.DrawRectangle(p, 0, 0, ClientSize.Width - 1, ClientSize.Height - 1);
         }
 
-        private void StartFade()
+        private void InstallMouseHook()
         {
-            if (_fading) return;
-            _fading = true;
-            _fadeTimer.Start();
+            if (_mouseHook != IntPtr.Zero) return;
+            try
+            {
+                _mouseProc = MouseHookProc;
+                IntPtr hMod = NativeMethods.GetModuleHandle(null);
+                _mouseHook = NativeMethods.SetWindowsHookEx(NativeMethods.WH_MOUSE_LL, _mouseProc, hMod, 0);
+                if (_mouseHook == IntPtr.Zero)
+                    AppLog.Error("overlay mouse hook install failed; err=" + Marshal.GetLastWin32Error(), null);
+            }
+            catch (Exception ex)
+            {
+                AppLog.Error("overlay mouse hook install exception", ex);
+            }
+        }
+
+        private void UninstallMouseHook()
+        {
+            try
+            {
+                if (_mouseHook != IntPtr.Zero)
+                {
+                    NativeMethods.UnhookWindowsHookEx(_mouseHook);
+                    _mouseHook = IntPtr.Zero;
+                }
+            }
+            catch { }
+            _mouseProc = null;
+        }
+
+        private IntPtr MouseHookProc(int nCode, IntPtr wParam, IntPtr lParam)
+        {
+            if (nCode >= 0)
+            {
+                try
+                {
+                    int msg = wParam.ToInt32();
+                    if (msg == NativeMethods.WM_LBUTTONDOWN || msg == NativeMethods.WM_RBUTTONDOWN || msg == NativeMethods.WM_MBUTTONDOWN)
+                    {
+                        NativeMethods.MSLLHOOKSTRUCT s = (NativeMethods.MSLLHOOKSTRUCT)Marshal.PtrToStructure(lParam, typeof(NativeMethods.MSLLHOOKSTRUCT));
+                        Point p = new Point(s.pt.X, s.pt.Y);
+                        if (!this.Bounds.Contains(p) && this.IsHandleCreated && !this.IsDisposed)
+                        {
+                            try { BeginInvoke(new Action(CloseFromOutside)); } catch { }
+                        }
+                    }
+                }
+                catch { }
+            }
+            return NativeMethods.CallNextHookEx(_mouseHook, nCode, wParam, lParam);
+        }
+
+        private void CloseFromOutside()
+        {
+            if (!IsDisposed) Close();
+        }
+
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            UninstallMouseHook();
+            base.OnFormClosed(e);
         }
 
         protected override void Dispose(bool disposing)
         {
+            UninstallMouseHook();
             if (disposing)
             {
-                if (_closeTimer != null) _closeTimer.Dispose();
-                if (_fadeTimer != null) _fadeTimer.Dispose();
+                if (_copyFeedbackTimer != null) _copyFeedbackTimer.Dispose();
+                if (_tip != null) _tip.Dispose();
                 if (_titleFont != null) _titleFont.Dispose();
                 if (_boldFont != null) _boldFont.Dispose();
                 if (_normalFont != null) _normalFont.Dispose();
                 if (_smallFont != null) _smallFont.Dispose();
+                if (_buttonFont != null) _buttonFont.Dispose();
             }
             base.Dispose(disposing);
         }
